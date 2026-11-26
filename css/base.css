@@ -1,0 +1,375 @@
+/* =====================================================================
+   base.css — estilos COMUNS a todos os casos de uso.
+   Alterações aqui afetam as telas de todo o grupo: combine antes.
+   Cores conferidas para contraste de texto >= 4,5:1 (claro e escuro).
+   ===================================================================== */
+
+:root {
+  --cor-fundo: #f4f5f7;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1b1d23;          /* 16,4:1 sobre o fundo */
+  --cor-texto-suave: #4a4f5c;    /* 7,6:1 */
+  --cor-borda: #d5d8df;
+  --cor-primaria: #5b21b6;       /* roxo — 8,6:1 com texto branco */
+  --cor-primaria-texto: #ffffff;
+  --cor-primaria-suave: #ede9fe;
+  --cor-link: #5b21b6;
+  --cor-sucesso: #166534;        /* 7,1:1 sobre branco */
+  --cor-sucesso-fundo: #dcfce7;
+  --cor-erro: #b91c1c;           /* 6,5:1 sobre branco */
+  --cor-erro-fundo: #fee2e2;
+  --cor-alerta: #854d0e;         /* 6,9:1 sobre o fundo de alerta */
+  --cor-alerta-fundo: #fef3c7;
+  --cor-destaque: #c2410c;       /* laranja do selo HOJE — 5,2:1 com branco */
+  --cor-neutra: #4b5563;
+  --cor-neutra-fundo: #e5e7eb;
+  --raio: 12px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --altura-cabecalho: 56px;
+  --toque-minimo: 44px;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #121318;
+    --cor-superficie: #1d1f27;
+    --cor-texto: #f1f2f5;
+    --cor-texto-suave: #b8bcc8;
+    --cor-borda: #3a3e4a;
+    --cor-primaria: #a78bfa;
+    --cor-primaria-texto: #16112b;
+    --cor-primaria-suave: #2e2550;
+    --cor-link: #c4b5fd;
+    --cor-sucesso: #86efac;
+    --cor-sucesso-fundo: #12321f;
+    --cor-erro: #fca5a5;
+    --cor-erro-fundo: #3b1717;
+    --cor-alerta: #fcd34d;
+    --cor-alerta-fundo: #3a2c0c;
+    --cor-destaque: #fb923c;
+    --cor-neutra: #d1d5db;
+    --cor-neutra-fundo: #2f3340;
+    --sombra: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Exclusivamente mobile: a "moldura" nunca passa da largura de um celular. */
+#app {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--cor-fundo);
+}
+
+a { color: var(--cor-link); }
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Cabeçalho (igual em todas as telas) ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--altura-cabecalho);
+  padding: 0 4px;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho__voltar,
+.cabecalho__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: var(--toque-minimo);
+  min-height: var(--toque-minimo);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cabecalho__voltar { padding: 0; }
+.cabecalho__voltar svg { width: 24px; height: 24px; }
+.cabecalho__voltar[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.cabecalho__link { color: var(--cor-link); }
+.cabecalho__link svg { width: 18px; height: 18px; flex: none; }
+.cabecalho__link--ingressos {
+  background: var(--cor-primaria-suave);
+}
+
+.cabecalho__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--toque-minimo);
+  margin-right: auto;
+  padding: 0 4px;
+  color: var(--cor-texto);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+.cabecalho__logo svg { width: 26px; height: 26px; flex: none; }
+.cabecalho__logo b { color: var(--cor-primaria); }
+
+/* ---------- Conteúdo ---------- */
+.tela {
+  padding: 16px 16px 32px;
+}
+.tela:focus,
+[tabindex="-1"]:focus { outline: none; }   /* foco movido por script (títulos, avisos) */
+
+.titulo-tela {
+  margin: 4px 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.subtitulo {
+  margin: -6px 0 16px;
+  color: var(--cor-texto-suave);
+  font-size: 15px;
+}
+
+/* Seção com título (usada nos detalhes e onde mais precisar) */
+.secao {
+  margin: 0 0 12px;
+  padding: 16px;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.secao > h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.secao p { margin: 0 0 8px; }
+.secao p:last-child { margin-bottom: 0; }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: var(--toque-minimo);
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+.botao--secundario {
+  background: transparent;
+  color: var(--cor-link);
+  border-color: var(--cor-primaria);
+}
+.botao--bloco { display: flex; width: 100%; }
+.botao[disabled], .botao[aria-disabled="true"] {
+  background: var(--cor-neutra-fundo);
+  color: var(--cor-texto-suave);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.botao svg { width: 20px; height: 20px; }
+.grupo-botoes { display: grid; gap: 10px; margin-top: 16px; }
+
+/* Botão discreto para simulações do protótipo (ainda com 44 px) */
+.ferramentas-teste {
+  margin-top: 28px;
+  border-top: 1px dashed var(--cor-borda);
+  padding-top: 8px;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+.ferramentas-teste summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--toque-minimo);
+  cursor: pointer;
+}
+.ferramentas-teste summary svg { width: 18px; height: 18px; flex: none; }
+.ferramentas-teste .grupo-botoes { margin-top: 4px; }
+.ferramentas-teste .botao { min-height: var(--toque-minimo); font-size: 14px; }
+
+/* ---------- Avisos, selos e estados ---------- */
+.aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--cor-alerta-fundo);
+  color: var(--cor-alerta);
+}
+.aviso svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.aviso--erro { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+.aviso--sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.aviso--info { background: var(--cor-primaria-suave); color: var(--cor-texto); }
+.aviso strong { display: block; }
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--cor-neutra-fundo);
+  color: var(--cor-neutra);
+}
+.selo--sucesso { background: var(--cor-sucesso-fundo); color: var(--cor-sucesso); }
+.selo--erro { background: var(--cor-erro-fundo); color: var(--cor-erro); }
+.selo--hoje {
+  background: var(--cor-destaque);
+  color: #ffffff;
+  letter-spacing: 0.6px;
+}
+@media (prefers-color-scheme: dark) {
+  .selo--hoje { color: #1b1d23; }
+}
+
+.carregando {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 64px 0;
+  color: var(--cor-texto-suave);
+}
+.carregando::before {
+  content: "";
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 4px solid var(--cor-borda);
+  border-top-color: var(--cor-primaria);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.estado-vazio {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+.estado-vazio svg { width: 56px; height: 56px; margin-bottom: 8px; }
+.estado-vazio h1, .estado-vazio h2 { color: var(--cor-texto); font-size: 20px; margin: 0 0 8px; }
+
+/* ---------- Formulários ---------- */
+.campo { margin-bottom: 16px; }
+.campo label { display: block; margin-bottom: 6px; font-weight: 700; }
+.campo input[type="text"],
+.campo input[type="search"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 18px;
+}
+.campo input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+.campo input[aria-invalid="true"] { border-color: var(--cor-erro); }
+.campo__dica { margin-top: 6px; font-size: 14px; color: var(--cor-texto-suave); }
+.campo__erro {
+  display: flex; gap: 6px; align-items: flex-start;
+  margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--cor-erro);
+}
+.campo__erro svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.campo__erro a { color: inherit; }
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--toque-minimo);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.checkbox input { width: 24px; height: 24px; margin: 0; accent-color: var(--cor-primaria); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 398px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #1b1d23;
+  color: #ffffff;
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: 8px 16px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Ajuda ---------- */
+.faq details {
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  margin-bottom: 8px;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.faq details > div { padding: 0 16px 14px; color: var(--cor-texto-suave); }

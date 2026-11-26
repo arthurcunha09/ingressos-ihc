@@ -1,0 +1,114 @@
+/* CU2 – Visualizar detalhes do evento (lista e detalhes) */
+
+/* Busca */
+.busca {
+  position: relative;
+  margin-bottom: 8px;
+}
+.busca svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: var(--cor-texto-suave);
+  pointer-events: none;
+}
+.busca input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px 0 44px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 16px;
+}
+.busca input::placeholder { color: var(--cor-texto-suave); }
+.busca input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
+
+.contagem { margin: 0 0 12px; font-size: 14px; color: var(--cor-texto-suave); }
+
+/* Cards de evento */
+.lista-eventos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.card-evento {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  color: inherit;
+  text-decoration: none;
+}
+.card-evento:active { transform: scale(0.99); }
+.card-evento__img { display: block; width: 100%; height: 112px; object-fit: cover; }
+.card-evento__corpo { padding: 12px 14px 14px; }
+.card-evento__selos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.card-evento__nome { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
+.card-evento__preco { margin: 8px 0 0; font-size: 15px; color: var(--cor-texto-suave); }
+.card-evento__preco strong { color: var(--cor-texto); font-size: 17px; }
+.card-evento__preco--esgotado { color: var(--cor-erro); font-weight: 700; }
+
+.info-linha {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.info-linha svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--cor-primaria); }
+
+/* Detalhes */
+.detalhe-imagem { margin: -16px -16px 14px; }
+.detalhe-imagem img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.texto-suave { color: var(--cor-texto-suave); font-size: 14px; }
+
+.lista-atracoes { list-style: none; margin: 0; padding: 0; }
+.lista-atracoes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 15px;
+}
+.lista-atracoes li:first-child { border-top: 0; padding-top: 2px; }
+.lista-atracoes span { color: var(--cor-texto-suave); text-align: right; }
+
+/* R2.1 — inteira e meia separadas; preço e quantidade lado a lado */
+.tipo-ingresso {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+}
+.tipo-ingresso__nome { margin: 0; font-size: 17px; }
+.tipo-ingresso__descricao { margin: 2px 0 10px !important; font-size: 14px; color: var(--cor-texto-suave); }
+.tipo-ingresso__valores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.tipo-ingresso__valores div {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cor-fundo);
+}
+.tipo-ingresso__valores dt { font-size: 13px; color: var(--cor-texto-suave); }
+.tipo-ingresso__valores dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; }
+.tipo-ingresso--esgotado { border-style: dashed; }
+.tipo-ingresso--esgotado .tipo-ingresso__preco { color: var(--cor-texto-suave); }
+.tipo-ingresso--esgotado .selo { font-size: 14px; }
+.nota-atualizacao { margin-top: 4px !important; }
+
+/* R2.3 — erro de carregamento */
+.erro-carga {
+  padding: 40px 8px 16px;
+  text-align: center;
+}
+.erro-carga > svg { width: 64px; height: 64px; color: var(--cor-erro); }
+.erro-carga h1 { margin: 12px 0 8px; font-size: 21px; line-height: 1.3; }
+.erro-carga p { margin: 0; color: var(--cor-texto-suave); }

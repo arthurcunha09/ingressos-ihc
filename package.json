@@ -1,0 +1,13 @@
+{
+  "name": "ingressos-ihc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo navegável (mobile) da plataforma de ingressos – TP2 de IHC (UFOP)",
+  "scripts": {
+    "capturas": "node capturas/capturar.js"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1",
+    "qrcode-generator": "1.4.4"
+  }
+}

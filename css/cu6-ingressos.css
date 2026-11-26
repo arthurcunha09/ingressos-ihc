@@ -1,0 +1,172 @@
+/* CU6 – Emitir e consultar ingresso */
+
+.texto-ajuda { margin-top: 20px; text-align: center; color: var(--cor-texto-suave); }
+.texto-ajuda a { display: inline-flex; align-items: center; min-height: var(--toque-minimo); font-weight: 600; }
+
+.botao--pequeno { min-height: var(--toque-minimo); padding: 0 14px; font-size: 15px; }
+
+/* CPF atual na lista */
+.cpf-atual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+}
+.cpf-atual small { font-size: 13px; }
+
+/* Abas Próximos / Histórico */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--cor-neutra-fundo);
+}
+.abas [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--toque-minimo);
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.abas [role="tab"][aria-selected="true"] {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra);
+}
+.abas__contagem {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--cor-primaria-suave);
+  color: var(--cor-texto);
+  font-size: 13px;
+}
+
+/* Cards de ingresso */
+.lista-ingressos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.card-ingresso {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  border: 2px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+.card-ingresso--hoje { border-color: var(--cor-destaque); }
+.card-ingresso__data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 56px;
+  border-radius: 10px;
+  background: var(--cor-primaria-suave);
+}
+.card-ingresso--hoje .card-ingresso__data { background: var(--cor-destaque); color: #ffffff; }
+@media (prefers-color-scheme: dark) { .card-ingresso--hoje .card-ingresso__data { color: #1b1d23; } }
+.card-ingresso__dia { font-size: 24px; font-weight: 800; line-height: 1; }
+.card-ingresso__mes { font-size: 14px; text-transform: uppercase; font-weight: 700; }
+.card-ingresso__info { flex: 1; min-width: 0; }
+.card-ingresso__info h3 { margin: 4px 0 2px; font-size: 17px; line-height: 1.25; }
+.card-ingresso__info p { margin: 0; font-size: 14px; color: var(--cor-texto-suave); }
+.card-ingresso__acao {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 6px !important;
+  color: var(--cor-link) !important;
+  font-weight: 700;
+}
+.card-ingresso__acao svg { width: 18px; height: 18px; }
+.card-ingresso__seta { width: 22px; flex: none; align-self: center; color: var(--cor-texto-suave); }
+
+/* T6.3 — Ingresso */
+.ingresso-topo { text-align: center; }
+.ingresso-topo .card-evento__selos { justify-content: center; }
+.ingresso-topo .titulo-tela { margin-bottom: 2px; }
+.ingresso-topo__quando { margin: 0 0 12px; color: var(--cor-texto-suave); }
+
+/* QR sempre preto sobre branco, mesmo em modo escuro */
+.qr-cartao {
+  position: relative;
+  color-scheme: light;
+  margin: 0 auto 12px;
+  padding: 16px 16px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+  border: 1px solid #d5d8df;
+}
+.qr-cartao__codigo {
+  display: block;
+  width: 88%;            /* o código ocupa ≈ 68% da largura da tela de 375 px (mínimo: 60%) */
+  height: auto;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+.qr-cartao__texto {
+  margin: 8px 0 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #000000;
+}
+.qr-cartao--inativo .qr-cartao__codigo { opacity: 0.18; }
+.qr-cartao__carimbo {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  padding: 6px 14px;
+  border: 3px solid #b91c1c;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ingresso-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 12px;
+}
+.ingresso-status .selo svg { width: 16px; height: 16px; }
+
+.resultado-portaria { font-size: 16px; }
+
+.dados-ingresso { margin: 0; }
+.dados-ingresso div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+.dados-ingresso div:first-child { border-top: 0; padding-top: 0; }
+.dados-ingresso dt { color: var(--cor-texto-suave); font-size: 14px; }
+.dados-ingresso dd { margin: 0; font-weight: 600; }
+.dados-ingresso small { font-weight: 400; color: var(--cor-texto-suave); }
