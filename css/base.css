@@ -311,6 +311,7 @@ a { color: var(--cor-link); }
   font: inherit;
   font-size: 18px;
 }
+.campo input::placeholder { color: var(--cor-texto-suave); opacity: 1; }
 .campo input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px var(--cor-primaria-suave); }
 .campo input[aria-invalid="true"] { border-color: var(--cor-erro); }
 .campo__dica { margin-top: 6px; font-size: 14px; color: var(--cor-texto-suave); }

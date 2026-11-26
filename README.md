@@ -44,7 +44,7 @@ npm install
 npm run capturas
 ```
 
-As imagens vão para `screenshots/`. O script usa o Chromium do Playwright e, se ele não estiver instalado, usa o Chrome ou o Edge.
+As imagens vão para `screenshots/`. A viewport é de 375 × 667, mas as imagens saem em 2× (750 × 1334 px) para ficarem nítidas no relatório; `cu2-2-detalhes.png` mostra a página inteira. O script usa o Chromium do Playwright e, se ele não estiver instalado, usa o Chrome ou o Edge.
 Para capturar só um caso de uso, rode `node capturas/capturar.js cu6`.
 
 ## Estrutura
