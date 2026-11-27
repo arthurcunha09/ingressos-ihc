@@ -37,7 +37,7 @@ Este documento apresenta o segundo trabalho prático da disciplina de Interaçã
 \subsection{Objetivos}
 O objetivo desta etapa é transformar a análise do TP1 em um projeto de interação e avaliá-lo. As etapas incluem o levantamento de requisitos no template Volere (Atividade 7), cenários positivos e negativos (Atividade 8), protótipos de baixa e alta fidelidade (Atividades 9 e 10) e avaliação heurística (Atividade 14).
 
-Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Esboços em papel ainda não fornecidos e avaliações com pessoas não são apresentados como concluídos.
+Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Os sete esboços de baixa fidelidade foram incorporados. A avaliação heurística independente e as verificações com pessoas permanecem pendentes.
 
 \section{Requisitos (Atividade 7)}
 Os requisitos são registrados no template Volere. Os requisitos gerais valem para toda a plataforma; os específicos citam os gerais em vez de repeti-los. RG01 a RG04, R2.1 a R2.3, R3.1 a R3.3 e R6.1 a R6.3 foram preservados. R1, R4, R5 e R7 complementam as lacunas com base na especificação do TP1 e no comportamento implementado. A contribuição de William para R5.1 a R5.3 foi incorporada e consolidada em 27/11/2026, priorizando as decisões da integração existente.
@@ -436,13 +436,17 @@ Para cada cenário do TP1, foram gerados um cenário positivo, que mostra os ben
 \textbf{Negativo.} Lucas encontra um botão Cancelar sem regras ou resumo e o aciona por engano (R7.2). Em outro pedido, um acompanhante utiliza o ingresso enquanto Lucas revisa a solicitação; se não houver revalidação, o sistema cancela uma compra já utilizada (R7.3). O design permite desistir antes da confirmação, revalida o uso e o prazo e informa o impedimento, mantendo a compra ativa quando o cancelamento não é permitido.
 
 \section{Protótipo de Baixa Fidelidade (Atividade 9)}
-Foram preservados os esboços de CU2 e CU6 do relatório original e incorporados, em 27/11/2026, os desenhos de Pedro para CU3, Arthur Pinheiro para CU4 e William para CU5. Os cinco esboços mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Nos demais casos, registra-se o fluxo previsto, sem atribuir uma entrega ainda não recebida.
+A etapa reúne os esboços dos sete casos de uso. Foram preservados CU2 e CU6 do relatório original e incorporados, em 27/11/2026, os desenhos de Charlie para CU1, Pedro para CU3, Arthur Pinheiro para CU4, William para CU5 e João Miguel para CU7. As imagens mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Datas, eventos e valores dos desenhos são exemplos ilustrativos; os dados do protótipo integrado permanecem os já definidos.
 
 \Needspace{9\baselineskip}
 \subsection{Consultar eventos (Caso de Uso 1)}
 \responsavel{Charlie Magri Ferreira Brasil}
-\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Formulário de filtros, lista de resultados, busca vazia e recuperação de falha, mantendo os critérios.
+O esboço de Charlie apresenta quatro telas: busca por nome, categoria, cidade ou local e data; resultados com evento, data, horário, local, menor preço, disponibilidade e acesso aos detalhes (R1.1); busca sem resultados, preservando os critérios e oferecendo ajustar ou limpar filtros; e falha na busca, com mensagem explicativa, filtros mantidos e opção de tentar novamente (R1.2).
 
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{assets/baixa-cu1-0.png}
+\captionof{figure}{Protótipo de baixa fidelidade - Consultar eventos (Responsável: Charlie Magri Ferreira Brasil).}
+\end{minipage}\par\vspace{6pt}
 \Needspace{9\baselineskip}
 \subsection{Visualizar detalhes do evento (Caso de Uso 2)}
 \responsavel{Luan Ferreira Machado}
@@ -491,8 +495,12 @@ O fluxo original tem três telas: informar CPF com teclado numérico e opção d
 \Needspace{9\baselineskip}
 \subsection{Cancelar compra (Caso de Uso 7)}
 \responsavel{João Miguel Barros de Lacerda}
-\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Consulta por CPF, lista com elegibilidade, motivo, revisão, desistência, confirmação e protocolo de reembolso solicitado.
+O desenho de João Miguel organiza quatro telas: consulta de compras pelo CPF; lista com pedidos elegíveis e impedidos por ingresso utilizado (R7.1); revisão com ingressos a invalidar, valor, forma de devolução, motivo e opções de manter a compra ou confirmar; e solicitação registrada, com compra cancelada, protocolo, reembolso solicitado de forma simulada e retorno às compras (R7.2 e R7.3). A anotação em azul destaca revalidar prazo e uso antes de cancelar. O desenho apresenta o motivo como opcional; na integração existente, ele permanece obrigatório, conforme R7.2.
 
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{assets/baixa-cu7-0.png}
+\captionof{figure}{Protótipo de baixa fidelidade - Cancelar compra (Responsável: João Miguel Barros de Lacerda).}
+\end{minipage}\par\vspace{6pt}
 \clearpage
 \section{Protótipo de Alta Fidelidade (Atividade 10)}
 O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:
@@ -707,7 +715,7 @@ O projeto transformou a análise do TP1 em um protótipo móvel integrado, prese
 
 A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 38 capturas e os 23 testes aprovados documentam o comportamento técnico da versão implementada. Os problemas registrados na inspeção preliminar receberam tratamento, incluindo a substituição da mensagem de download por um PDF real gerado localmente e testado offline.
 
-O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. A conclusão da entrega inclui receber os esboços em papel ausentes, validar as complementações de requisitos e a regra de cancelamento com os responsáveis e realizar a avaliação heurística independente. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.
+O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. Os sete esboços em papel e o protótipo de alta fidelidade estão documentados. Para concluir a entrega, permanecem a validação coletiva das complementações de requisitos e da regra de cancelamento, a avaliação heurística independente e a incorporação de seus resultados. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.
 
 \clearpage
 \section*{Referências}

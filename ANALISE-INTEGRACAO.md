@@ -4,6 +4,8 @@ Data inicial: 26/11/2026. Branch de integração: `cu4-integracao`. Escopo autor
 
 Atualizações documentais em 27/11/2026: incorporados os materiais recebidos de Pedro (CU3), William (CU5) e Arthur Pinheiro (CU4). As contribuições de Pedro e William foram integradas à `main` no commit `2da0fce`; a inclusão posterior do esboço de Arthur Pinheiro não altera o software.
 
+Na sequência foram recebidos e incorporados Charlie (CU1) e João Miguel (CU7), completando os esboços de baixa fidelidade dos sete casos de uso. Esta atualização permanece restrita ao relatório, imagens e fontes; a avaliação heurística do grupo continua pendente.
+
 ## Fontes e método de leitura
 
 Foram lidas integralmente as 141 páginas dos sete PDFs, por extração de texto e inspeção das páginas renderizadas. Os diagramas do TP1 e as figuras de protótipos do TP2 também foram abertos individualmente. A numeração abaixo é a página do arquivo PDF, contando capa e sumário.
@@ -22,6 +24,8 @@ Foram lidas integralmente as 141 páginas dos sete PDFs, por extração de texto
 Também foi conferida integralmente a imagem fornecida como parte de Pedro: quatro telas de seleção, resumo/reserva, indisponibilidade e expiração. O original foi copiado para `relatorio/assets/baixa-cu3-0.png`; a figura de William foi extraída para `baixa-cu5-0.png`. `relatorio/contribuicoes/william.json` preserva a transcrição e o hash da contribuição, que foi consolidada no padrão tipográfico existente do TP2.
 
 O arquivo `ArthurPinheiro_IHC.png`, fornecido em 27/11/2026, foi conferido e copiado sem alterações para `relatorio/assets/baixa-cu4-0.png`. Ele apresenta identificação, erros de nome e CPF, escolha do pagamento e revisão final, com contador e revalidação da reserva. Foi incorporado à seção de baixa fidelidade do CU4 com o responsável Arthur Pinheiro Brandão Silva, mantendo a formatação do relatório.
+
+`Charlie_IHC.png` e `JoaoMiguel_IHC.png` foram conferidos e preservados sem alterações em `relatorio/assets/baixa-cu1-0.png` e `relatorio/assets/baixa-cu7-0.png`. O primeiro registra filtros, resultados, busca vazia e falha recuperável. O segundo registra consulta por CPF, elegibilidade, revisão e confirmação do cancelamento com protocolo e reembolso simulado. Datas e valores desenhados são ilustrativos. A indicação de motivo opcional no CU7 diverge da integração existente; prevalece o preenchimento obrigatório já implementado e documentado em R7.2, sem alteração do software.
 
 Foram examinados README, COLABORAR, PROMPT-LLM, HTML, CSS, JavaScript dos CU2/CU6, dados, roteador, biblioteca QR, modelos e scripts de capturas. A biblioteca QR foi tratada como dependência de terceiros, sem alteração.
 
@@ -113,7 +117,7 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 ## Pendências acadêmicas e limites que não são testes automáticos
 
 - Os PDFs originais foram preservados. A versão atualizada do TP2 e seus fontes ficam em `output/pdf` e `relatorio`; requisitos derivados e cenários foram incorporados com identificação dos responsáveis e das pendências que ainda precisam de revisão do grupo.
-- Protótipos em papel de CU3, CU4 e CU5 recebidos e incorporados em 27/11/2026. Permanecem ausentes CU1 e CU7.
+- Protótipos em papel dos sete casos de uso recebidos e incorporados: CU2 e CU6 preservados do original; CU1, CU3, CU4, CU5 e CU7 adicionados em 27/11/2026. Não há esboços pendentes.
 - A inspeção técnica desta tarefa não equivale à avaliação heurística independente do grupo. O método exige avaliadores, duas passadas e discussão/priorização dos achados; registrar quem avaliou, evidências e severidades no relatório.
 - RG03 (4 de 5 iniciantes comprando em até 5 minutos) depende de teste com pessoas; não é comprovado por Playwright. A taxa de leitura de QR de 95% depende de teste em portaria/leitor real.
 - A interface e as capturas são verificadas no Chromium disponível. Compatibilidade em Safari/iPhone físico precisa de execução nesse ambiente.

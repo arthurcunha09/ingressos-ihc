@@ -310,7 +310,7 @@ def gerar():
     s += para('Este documento apresenta o segundo trabalho prático da disciplina de Interação Humano-Computador. Ele dá continuidade ao Trabalho Prático 01, no qual foram elaborados os casos de uso, o modelo de domínio, os diagramas de sequência de sistema e a análise hierárquica de tarefas (HTA) de uma plataforma online de compra de ingressos para eventos (cinema, teatro, shows etc.).')
     s += '\\subsection{Objetivos}\n'
     s += para('O objetivo desta etapa é transformar a análise do TP1 em um projeto de interação e avaliá-lo. As etapas incluem o levantamento de requisitos no template Volere (Atividade 7), cenários positivos e negativos (Atividade 8), protótipos de baixa e alta fidelidade (Atividades 9 e 10) e avaliação heurística (Atividade 14).')
-    s += para('Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Esboços em papel ainda não fornecidos e avaliações com pessoas não são apresentados como concluídos.')
+    s += para('Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Os sete esboços de baixa fidelidade foram incorporados. A avaliação heurística independente e as verificações com pessoas permanecem pendentes.')
     s += '\\section{Requisitos (Atividade 7)}\n'
     s += para('Os requisitos são registrados no template Volere. Os requisitos gerais valem para toda a plataforma; os específicos citam os gerais em vez de repeti-los. RG01 a RG04, R2.1 a R2.3, R3.1 a R3.3 e R6.1 a R6.3 foram preservados. R1, R4, R5 e R7 complementam as lacunas com base na especificação do TP1 e no comportamento implementado. A contribuição de William para R5.1 a R5.3 foi incorporada e consolidada em 27/11/2026, priorizando as decisões da integração existente.')
     s += '\\subsection{Requisitos gerais}\n\\subsubsection{Perfis de usuário}\n'
@@ -350,17 +350,12 @@ def gerar():
     for cu, (pos, neg) in SCENARIOS.items():
         s += subcu(cu) + r'\textbf{Positivo.} ' + para(pos) + r'\textbf{Negativo.} ' + para(neg)
     s += '\\section{Protótipo de Baixa Fidelidade (Atividade 9)}\n'
-    s += para('Foram preservados os esboços de CU2 e CU6 do relatório original e incorporados, em 27/11/2026, os desenhos de Pedro para CU3, Arthur Pinheiro para CU4 e William para CU5. Os cinco esboços mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Nos demais casos, registra-se o fluxo previsto, sem atribuir uma entrega ainda não recebida.')
-    fluxos_papel = {
-        1: 'Formulário de filtros, lista de resultados, busca vazia e recuperação de falha, mantendo os critérios.',
-        3: 'Seleção de inteira e meia, subtotal e total, resumo com contador, indisponibilidade e reserva expirada.',
-        4: 'Identificação com nome e CPF, erros ao lado dos campos, escolha do pagamento, revisão e acesso ao pedido.',
-        5: 'Processamento, PIX pendente e prazo, aprovação, recusa com nova tentativa e falha de comunicação sem duplicação.',
-        7: 'Consulta por CPF, lista com elegibilidade, motivo, revisão, desistência, confirmação e protocolo de reembolso solicitado.',
-    }
+    s += para('A etapa reúne os esboços dos sete casos de uso. Foram preservados CU2 e CU6 do relatório original e incorporados, em 27/11/2026, os desenhos de Charlie para CU1, Pedro para CU3, Arthur Pinheiro para CU4, William para CU5 e João Miguel para CU7. As imagens mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Datas, eventos e valores dos desenhos são exemplos ilustrativos; os dados do protótipo integrado permanecem os já definidos.')
     for cu in range(1, 8):
         s += subcu(cu)
-        if cu == 2:
+        if cu == 1:
+            s += para('O esboço de Charlie apresenta quatro telas: busca por nome, categoria, cidade ou local e data; resultados com evento, data, horário, local, menor preço, disponibilidade e acesso aos detalhes (R1.1); busca sem resultados, preservando os critérios e oferecendo ajustar ou limpar filtros; e falha na busca, com mensagem explicativa, filtros mantidos e opção de tentar novamente (R1.2).')
+        elif cu == 2:
             s += para('O esboço original reúne a lista de eventos e os detalhes em uma única composição: no topo, eventos com dia e horário e filtros; no painel inferior, disponibilidade, data, horário, local, valor, atrações, descrição e imagem promocional. Na versão de alta fidelidade, essa composição foi adaptada a telas móveis sequenciais para atender RG01.')
         elif cu == 3:
             s += para('O desenho de Pedro organiza quatro telas: seleção com inteira e meia, subtotais e total, com confirmação desativada quando a quantidade é zero (R3.1); resumo e reserva com contador sempre visível e aviso nos últimos 2 minutos (R3.3); indisponibilidade com saldo informado e seleção preservada (R3.2); e reserva expirada, com explicação e opção de reservar novamente as mesmas quantidades (R3.3). Os preços do desenho são ilustrativos.')
@@ -370,10 +365,9 @@ def gerar():
             s += para('O desenho de William apresenta três telas principais e um estado de exceção. A primeira reúne contador, total, escolha entre cartão e PIX e campos para o pagamento, com botão dimensionado para uma mão (RG02). A segunda mostra o processamento e bloqueia submissões repetidas (R5.1). A terceira informa a aprovação, o número do pedido e o acesso aos ingressos vinculados ao CPF (R5.2). A anotação em vermelho representa erro ou recusa. Na integração existente, nova tentativa ou troca de método depende de recusa definitiva e reserva válida; timeout continua em verificação (R5.3).')
         elif cu == 6:
             s += para('O fluxo original tem três telas: informar CPF com teclado numérico e opção de lembrar no aparelho (T6.1); lista de ingressos com evento do dia em destaque e histórico separado (T6.2); ingresso com QR Code, titular, tipo, situação e acesso ao PDF (T6.3). As anotações em vermelho indicam erros e comportamentos que o papel não mostra.')
-        else:
-            s += r'\textbf{Situação:} esboço em papel ainda não disponibilizado. ' + para('Fluxo previsto: ' + fluxos_papel[cu])
-        if cu in (2, 3, 4, 5, 6):
-            s += r'\par\noindent\begin{minipage}{\linewidth}\centering' + '\n' + r'\includegraphics[width=\linewidth]{assets/baixa-cu' + str(cu) + '-0.png}\n' + r'\captionof{figure}{' + tex(f'Protótipo de baixa fidelidade - {CASOS[cu]} (Responsável: {RESP[cu]}).') + '}\n' + r'\end{minipage}\par\vspace{6pt}' + '\n'
+        elif cu == 7:
+            s += para('O desenho de João Miguel organiza quatro telas: consulta de compras pelo CPF; lista com pedidos elegíveis e impedidos por ingresso utilizado (R7.1); revisão com ingressos a invalidar, valor, forma de devolução, motivo e opções de manter a compra ou confirmar; e solicitação registrada, com compra cancelada, protocolo, reembolso solicitado de forma simulada e retorno às compras (R7.2 e R7.3). A anotação em azul destaca revalidar prazo e uso antes de cancelar. O desenho apresenta o motivo como opcional; na integração existente, ele permanece obrigatório, conforme R7.2.')
+        s += r'\par\noindent\begin{minipage}{\linewidth}\centering' + '\n' + r'\includegraphics[width=\linewidth]{assets/baixa-cu' + str(cu) + '-0.png}\n' + r'\captionof{figure}{' + tex(f'Protótipo de baixa fidelidade - {CASOS[cu]} (Responsável: {RESP[cu]}).') + '}\n' + r'\end{minipage}\par\vspace{6pt}' + '\n'
     s += '\\clearpage\n\\section{Protótipo de Alta Fidelidade (Atividade 10)}\n'
     s += para('O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:')
     s += r'\url{https://github.com/arthurcunha09/ingressos-ihc}' + '\n\n'
@@ -446,7 +440,7 @@ def gerar():
     s += '\\section{Conclusão}\n'
     s += para('O projeto transformou a análise do TP1 em um protótipo móvel integrado, preservando a identificação por CPF e os dois tipos de ingresso. A organização em casos de uso permitiu conectar busca, avaliação do evento, reserva, compra, pagamento, emissão e cancelamento, mantendo uma identidade visual comum e caminhos de recuperação para os principais erros.')
     s += para('A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 38 capturas e os 23 testes aprovados documentam o comportamento técnico da versão implementada. Os problemas registrados na inspeção preliminar receberam tratamento, incluindo a substituição da mensagem de download por um PDF real gerado localmente e testado offline.')
-    s += para('O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. A conclusão da entrega inclui receber os esboços em papel ausentes, validar as complementações de requisitos e a regra de cancelamento com os responsáveis e realizar a avaliação heurística independente. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.')
+    s += para('O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. Os sete esboços em papel e o protótipo de alta fidelidade estão documentados. Para concluir a entrega, permanecem a validação coletiva das complementações de requisitos e da regra de cancelamento, a avaliação heurística independente e a incorporação de seus resultados. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.')
     s += '\\clearpage\n\\section*{Referências}\n\\addcontentsline{toc}{section}{Referências}\n'
     for ref in [
       'BARBOSA, S. D. J.; SILVA, B. S. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010.',
