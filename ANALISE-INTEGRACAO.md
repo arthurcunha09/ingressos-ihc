@@ -1,6 +1,6 @@
 # Análise e plano de integração do EntraAí
 
-Data: 26/11/2026. Branch: `cu4-integracao`. Escopo autorizado: software do grupo, com foco no CU4; sem commit, push ou publicação.
+Data: 26/11/2026. Branch: `cu4-integracao`. Escopo autorizado: software do grupo, com foco no CU4, e atualização do relatório TP2. Commit e push no branch separado foram posteriormente solicitados pelo usuário; sem merge na main.
 
 ## Fontes e método de leitura
 
@@ -43,7 +43,7 @@ As atividades dos slides são conteúdo acadêmico usado como referência. Os co
 7. **Concorrência:** não há back-end. Web Locks serializa mutações em abas da mesma origem/navegador com acesso ao mesmo armazenamento. Sem Web Locks ou sem armazenamento, a demonstração é de uma aba. Não há garantia de reserva entre aparelhos/compradores reais.
 8. **Offline:** cópias abertas no aparelho continuam disponíveis. O cancelamento conhecido localmente prevalece sobre cópias e leituras antigas. Não se promete sincronização com outro aparelho sem conexão nem validação antifraude real.
 9. **Arquivos comuns:** app.js, base.css, data.js e telas-comuns.js são preservados. A lista do CU1 registra a rota depois do CU2, mecanismo já previsto. O CU6 recebe alterações pontuais para integrar estado e navegação; um resumo de local/titular junto ao QR atende a identificação de portaria em 360 × 640, mantendo os detalhes completos abaixo. Leituras de ingressos de data passada são recusadas e atualizações em outra aba revalidam a tela aberta. O verificador de capturas reconhece o rótulo como área de toque de radio, assim como já fazia com checkbox.
-10. **PDF do ingresso:** o botão original “Baixar PDF” continua sendo uma simulação por toast. Não foi transformado em exportação real, pois o objetivo é o protótipo acadêmico e sua interface pronta foi preservada.
+10. **PDF do ingresso:** a simulação original por mensagem foi substituída por download real e local. O arquivo inclui dados do ingresso e situação revalidada. Somente ingressos válidos de data atual/futura recebem QR vetorial; os demais geram documento de situação sem QR de entrada. Funciona em `file://` e offline, com biblioteca MIT local. PDFs já exportados não recebem atualizações; registram a situação conhecida no aparelho naquele momento.
 
 ## Plano de telas apresentado antes da implementação
 
@@ -104,7 +104,7 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 
 ## Pendências acadêmicas e limites que não são testes automáticos
 
-- Os PDFs originais não são editados nesta tarefa. Transpor requisitos derivados, cenários e capturas para o relatório ainda requer revisão dos responsáveis.
+- Os PDFs originais foram preservados. A versão atualizada do TP2 e seus fontes ficam em `output/pdf` e `relatorio`; requisitos derivados e cenários foram incorporados com identificação dos responsáveis e das pendências que ainda precisam de revisão do grupo.
 - Protótipos em papel ausentes no TP2 (CU1, CU3, CU4, CU5 e CU7) continuam sendo entregáveis separados da implementação em software.
 - A inspeção técnica desta tarefa não equivale à avaliação heurística independente do grupo. O método exige avaliadores, duas passadas e discussão/priorização dos achados; registrar quem avaliou, evidências e severidades no relatório.
 - RG03 (4 de 5 iniciantes comprando em até 5 minutos) depende de teste com pessoas; não é comprovado por Playwright. A taxa de leitura de QR de 95% depende de teste em portaria/leitor real.
@@ -113,12 +113,12 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 
 ## Resultado da verificação técnica
 
-- **18 testes de integração aprovados**, sem erros de JavaScript observados. Execução por `node --test testes/integracao.js`, usando Playwright do runtime local e navegador Chromium disponível, diretamente em `file://`.
-- **37 capturas**, cobrindo todos os CUs, geradas sem falhas e sem alertas de áreas de toque no verificador. Todas foram inspecionadas visualmente, em pranchas e com abertura individual dos estados necessários. As capturas existentes do CU2/CU6 foram atualizadas para refletir a integração.
+- **23 testes de integração aprovados**, sem erros de JavaScript observados. Execução por `node --test testes/integracao.js`, usando Playwright do runtime local e navegador Chromium disponível, diretamente em `file://`. Os cinco novos testes cobrem o download de PDF válido offline, utilizados/cancelados/datas passadas sem QR, revalidação durante geração e falha recuperável, compra recém-aprovada e texto extenso, além de saída da tela sem download tardio.
+- **38 capturas**, cobrindo todos os CUs, geradas sem falhas e sem alertas de áreas de toque no verificador. Todas foram inspecionadas visualmente, em pranchas e com abertura individual dos estados necessários. As capturas existentes do CU2/CU6 foram atualizadas para refletir a integração; a nova captura do CU6 registra a confirmação de preparo do PDF.
 - Verificados 360/375/430 px, claro/escuro, ausência de rolagem horizontal, um h1 por tela, alvos de toque, contador visível durante rolagem e contraste mínimo de 4,5:1 nos pares de cores usados por texto, botões e avisos.
 - Testado o fluxo real da interface: comprar, persistir/recarregar, informar CPF no CU6, abrir QR, abrir offline, cancelar e verificar QR invalidado. Testados também duas abas disputando o estoque, nova tentativa no mesmo pedido, timeout pendente além do prazo original, PIX expirado, armazenamento bloqueado e compra gratuita.
 - Verificado que o QR e a identificação essencial para portaria cabem em 360 × 640 no estado normal e que o QR ocupa pelo menos 60% da largura. Dados complementares, ferramentas e mensagens adicionais podem exigir rolagem.
-- Núcleo comum e código original do CU2 sem alterações. Nenhum commit, push ou PR realizado. As mudanças permanecem no diretório de trabalho do branch separado.
+- Núcleo comum e código original do CU2 sem alterações. A integração e o relatório anteriores à exportação real do ingresso foram preservados no commit `96c7d3f`, enviado ao GitHub antes da continuação, conforme solicitado. A continuação permanece no mesmo branch separado, sem merge na main.
 
 ## Achados de inspeção técnica de usabilidade
 
@@ -132,3 +132,4 @@ Esta é uma revisão técnica para orientar o grupo; não substitui avaliadores 
 | Sem pedido e tentativas persistentes, não havia proteção explícita contra repetir pagamento | H5, H9, H13 | 4 | Identidade por reserva/pedido, pendente bloqueado e emissão idempotente |
 | Local e titular do ingresso apareciam só após rolar | H6, H14, H16 | 2 | Resumo junto ao QR, teste em 360 × 640, detalhes mantidos abaixo |
 | Nenhum caminho para cancelar e entender o reembolso | H3, H9, H15 | 3 | Consulta, regras antes de confirmar, desistência, protocolo e reembolso solicitado |
+| Baixar PDF apenas mostrava uma mensagem | H1, H2 | 2 | Exportação local e offline com situação revalidada; QR vetorial somente em ingresso válido |

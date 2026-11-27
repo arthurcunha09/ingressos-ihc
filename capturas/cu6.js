@@ -82,6 +82,17 @@ module.exports = [
     preparar: abrirIngressoDeHoje
   },
   {
+    arquivo: 'cu6-8-pdf-baixado.png',
+    rota: 'ingresso/ENT-9M2D-7HXA',
+    paginaInteira: true,
+    preparar: async (page) => {
+      const download = page.waitForEvent('download');
+      await page.click('#baixar-pdf');
+      await (await download).failure();
+      await page.waitForFunction(() => document.querySelector('#cu6-pdf-status').textContent.includes('PDF preparado'));
+    }
+  },
+  {
     // R6.3: ingresso já aberto continua visível sem internet
     arquivo: 'cu6-7-offline.png',
     rota: 'lista',

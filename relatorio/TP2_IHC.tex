@@ -485,7 +485,7 @@ O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicaçã
 
 \url{https://github.com/arthurcunha09/ingressos-ihc}
 
-Foram incorporadas as 37 capturas disponíveis do software integrado. Imagens de página inteira aparecem em vistas sequenciais, identificadas por frações, para conservar a legibilidade e registrar conteúdos abaixo da dobra. Os recortes de visualização não alteram os PNGs originais. As legendas mantêm os responsáveis por caso de uso definidos no TP1.
+Foram incorporadas as 38 capturas disponíveis do software integrado. Imagens de página inteira aparecem em vistas sequenciais, identificadas por frações, para conservar a legibilidade e registrar conteúdos abaixo da dobra. Os recortes de visualização não alteram os PNGs originais. As legendas mantêm os responsáveis por caso de uso definidos no TP1.
 
 \subsection{Integração e dados de teste}
 O fluxo completo é consultar evento, abrir detalhes, selecionar e reservar, informar comprador, escolher pagamento, revisar, confirmar, acompanhar o pedido e abrir o ingresso. Minhas compras permite acompanhar e cancelar um pedido elegível. Reservas, pedidos e ingressos persistem no navegador; os dados de cartão fictício não são armazenados. O cabeçalho e a identidade visual são compartilhados entre as telas.
@@ -584,17 +584,22 @@ O pagamento é simulado. O cartão fictício pode ser aprovado, recusado ou perm
 \responsavel{Arthur Cunha de Paula}
 A consulta começa pelo CPF e distingue CPF inválido de CPF sem ingressos. A lista separa próximos e histórico, destacando o evento do dia. O ingresso mostra QR Code preto sobre branco, situação, data, tipo, local e titular. O resumo junto ao QR evita rolagem para a identificação essencial no estado normal de 360 por 640 px; informações complementares ficam abaixo. Uma segunda leitura é recusada e informa o horário da primeira. O modo escuro e a cópia offline preservam o QR; cancelamentos conhecidos localmente prevalecem sobre cópias antigas.
 
-O botão Baixar PDF mantém a simulação por mensagem do protótipo original; não gera um arquivo de ingresso. A avaliação de leitura física do QR e sua taxa de acerto ainda dependem de teste com leitor real.
+O botão Baixar PDF gera um arquivo local, inclusive sem internet, com evento, titular, CPF mascarado, pedido e situação revalidada. Somente ingressos válidos de data atual ou futura incluem o QR Code vetorial; utilizados, cancelados e datas passadas geram documento de situação sem QR de entrada. O PDF registra a situação conhecida no aparelho no momento da exportação e não recebe atualizações automáticas. Falhas permitem tentar novamente. A avaliação de leitura física do QR e sua taxa de acerto ainda dependem de teste com leitor real.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{assets/alta-cu6-1.pdf}
-\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 1 de 2 (Responsável: Arthur Cunha de Paula).}
+\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 1 de 3 (Responsável: Arthur Cunha de Paula).}
 \label{fig:alta-cu6-1}
 \end{figure}
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{assets/alta-cu6-2.pdf}
-\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 2 de 2 (Responsável: Arthur Cunha de Paula).}
+\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 2 de 3 (Responsável: Arthur Cunha de Paula).}
 \label{fig:alta-cu6-2}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu6-3.pdf}
+\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 3 de 3 (Responsável: Arthur Cunha de Paula).}
+\label{fig:alta-cu6-3}
 \end{figure}
 \clearpage
 \Needspace{9\baselineskip}
@@ -614,7 +619,7 @@ A consulta por CPF apresenta os pedidos, suas situações e os motivos de elegib
 \end{figure}
 \clearpage
 \subsection{Verificação funcional e limites do protótipo}
-A versão integrada foi submetida a 18 testes automatizados de integração, todos aprovados. A execução usou Playwright e um navegador Chromium disponível, diretamente em file://. O gerador produziu 37 capturas sem erros de JavaScript ou alertas de áreas de toque, posteriormente inspecionadas visualmente. Esses resultados são evidências técnicas e não substituem teste de usabilidade com pessoas.
+A versão integrada foi submetida a 23 testes automatizados de integração, todos aprovados. A execução usou Playwright e um navegador Chromium disponível, diretamente em file://. O gerador produziu 38 capturas sem erros de JavaScript ou alertas de áreas de toque, posteriormente inspecionadas visualmente. Os arquivos PDF de ingresso foram abertos, renderizados e conferidos. Esses resultados são evidências técnicas e não substituem teste de usabilidade com pessoas.
 
 {\small
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}X|}\hline
@@ -623,6 +628,7 @@ Consulta e seleção & Filtros combinados, critérios preservados, vazio, falha 
 Tempo e saldo & Aviso de 2 minutos, expiração, devolução de saldo, refazer seleção e disputa de estoque entre duas abas com Web Locks \\ \hline
 Identificação e pagamento & Erros por campo, reserva expirada sem cobrança, PIX pendente/expirado, cartão aprovado/recusado e timeout sem duplicação \\ \hline
 Emissão e consulta & Ingresso único por unidade aprovada, recarga sem duplicação, consulta pelo CPF, QR offline e segunda leitura recusada \\ \hline
+PDF do ingresso & Download local e offline, estados sem QR, revalidação durante geração, falha recuperável, nomes extensos e saída da tela sem download tardio \\ \hline
 Cancelamento & Consulta, impedimentos, desistência, falha recuperável, uso ocorrido após revisão e protocolo sem duplicação \\ \hline
 Interface & Larguras 360, 375 e 430 px; claro/escuro; ausência de rolagem horizontal; um h1; toque mínimo e contraste dos pares usados \\ \hline
 Condições especiais & Armazenamento bloqueado com aviso e funcionamento em memória; compra gratuita sem solicitação de reembolso \\ \hline
@@ -666,7 +672,7 @@ P3 & Não havia reserva temporária nem contador para orientar a decisão. & H1,
 P4 & Não havia pedido persistente nem proteção explícita contra repetir pagamento. & H5, H9, H13 & 4 & Pedido e tentativas separados; pendente bloqueia cobrança; emissão única. \\ \hline
 P5 & Local e titular do ingresso exigiam rolagem para identificação. & H6, H14, H16 & 2 & Resumo junto ao QR; verificação do estado normal em 360 por 640 px. \\ \hline
 P6 & Faltava caminho para cancelar e conhecer a situação do reembolso. & H3, H9, H15 & 3 & Consulta, regras, revisão, desistência, revalidação e protocolo. \\ \hline
-P7 & Baixar PDF não gera arquivo; é uma simulação por mensagem. & H1, H2 & 2 & Limitação ainda presente e explicitada no relatório. \\ \hline
+P7 & Baixar PDF apenas exibia mensagem, sem gerar arquivo. & H1, H2 & 2 & Resolvido com exportação local e offline, situação revalidada e QR vetorial para ingressos válidos. \\ \hline
 \end{longtable}
 }
 
@@ -677,7 +683,7 @@ P7 & Baixar PDF não gera arquivo; é uma simulação por mensagem. & H1, H2 & 2
 \item Reservar, observar o contador e o aviso; expirar e tentar refazer a seleção.
 \item Informar nome e CPF incorretos, corrigir, escolher pagamento, revisar e editar antes de confirmar.
 \item Acompanhar aprovação, recusa, timeout e PIX expirado; verificar que pendência não autoriza nova cobrança.
-\item Localizar o ingresso pelo CPF, abrir QR no modo escuro e offline e simular duas leituras.
+\item Localizar o ingresso pelo CPF, abrir QR no modo escuro e offline, baixar o PDF e simular duas leituras. Conferir o documento após uso ou cancelamento.
 \item Consultar pedidos, desistir do cancelamento, cancelar um elegível e tentar cancelar após uso de um ingresso.
 \end{enumerate}
 Cada avaliador deve registrar tela, ação, problema, heurística, severidade e sugestão sem consultar os demais. Na reunião, o grupo deve consolidar duplicidades, registrar os participantes e a data e validar as prioridades. Esses registros e a aferição dos critérios com pessoas permanecem pendentes.
@@ -685,7 +691,7 @@ Cada avaliador deve registrar tela, ação, problema, heurística, severidade e 
 \section{Conclusão}
 O projeto transformou a análise do TP1 em um protótipo móvel integrado, preservando a identificação por CPF e os dois tipos de ingresso. A organização em casos de uso permitiu conectar busca, avaliação do evento, reserva, compra, pagamento, emissão e cancelamento, mantendo uma identidade visual comum e caminhos de recuperação para os principais erros.
 
-A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 37 capturas e os 18 testes aprovados documentam o comportamento técnico da versão implementada. A inspeção preliminar identificou problemas tratados e uma limitação visível ainda presente: a exportação do PDF do ingresso é simulada.
+A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 38 capturas e os 23 testes aprovados documentam o comportamento técnico da versão implementada. Os problemas registrados na inspeção preliminar receberam tratamento, incluindo a substituição da mensagem de download por um PDF real gerado localmente e testado offline.
 
 O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. A conclusão da entrega inclui receber os esboços em papel ausentes, validar as complementações de requisitos e a regra de cancelamento com os responsáveis e realizar a avaliação heurística independente. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.
 

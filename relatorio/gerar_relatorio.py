@@ -170,6 +170,7 @@ LABELS = {
 'cu5-1-pix-pendente': 'PIX pendente', 'cu5-2-aprovado': 'Pagamento aprovado', 'cu5-3-recusado': 'Pagamento recusado', 'cu5-4-falha-comunicacao': 'Falha de comunicação', 'cu5-5-pix-expirado': 'PIX expirado',
 'cu6-1-cpf': 'Informar CPF', 'cu6-2-cpf-invalido': 'CPF inválido', 'cu6-2b-cpf-sem-ingressos': 'CPF sem ingressos', 'cu6-3-lista': 'Próximos ingressos', 'cu6-3b-historico': 'Histórico', 'cu6-4-ingresso': 'Ingresso com QR Code', 'cu6-5-utilizado': 'Ingresso utilizado', 'cu6-6-ingresso-modo-escuro': 'QR no modo escuro', 'cu6-7-offline': 'Ingresso sem internet',
 'cu7-1-consulta': 'Consulta de pedidos', 'cu7-2-revisao': 'Revisão de cancelamento', 'cu7-3-confirmado': 'Cancelamento confirmado', 'cu7-4-inelegivel': 'Pedido inelegível',
+'cu6-8-pdf-baixado': 'PDF preparado para download',
 }
 
 def pranchas():
@@ -222,7 +223,7 @@ def pranchas():
                 manifesto.append({'cu': cu, 'arquivo': arq.name, 'vista': [off, min(h, off + viewport)], 'prancha': nome, 'rotulo': f'({letra}) {label}'})
             canvas.save()
             resultado[cu].append(nome)
-    assert len({m['arquivo'] for m in manifesto}) == 37
+    assert len({m['arquivo'] for m in manifesto}) == 38
     (REL / 'figuras.json').write_text(json.dumps(manifesto, ensure_ascii=False, indent=2), encoding='utf-8')
     return resultado
 
@@ -368,7 +369,7 @@ def gerar():
     s += '\\clearpage\n\\section{Protótipo de Alta Fidelidade (Atividade 10)}\n'
     s += para('O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:')
     s += r'\url{https://github.com/arthurcunha09/ingressos-ihc}' + '\n\n'
-    s += para('Foram incorporadas as 37 capturas disponíveis do software integrado. Imagens de página inteira aparecem em vistas sequenciais, identificadas por frações, para conservar a legibilidade e registrar conteúdos abaixo da dobra. Os recortes de visualização não alteram os PNGs originais. As legendas mantêm os responsáveis por caso de uso definidos no TP1.')
+    s += para('Foram incorporadas as 38 capturas disponíveis do software integrado. Imagens de página inteira aparecem em vistas sequenciais, identificadas por frações, para conservar a legibilidade e registrar conteúdos abaixo da dobra. Os recortes de visualização não alteram os PNGs originais. As legendas mantêm os responsáveis por caso de uso definidos no TP1.')
     s += '\\subsection{Integração e dados de teste}\n'
     s += para('O fluxo completo é consultar evento, abrir detalhes, selecionar e reservar, informar comprador, escolher pagamento, revisar, confirmar, acompanhar o pedido e abrir o ingresso. Minhas compras permite acompanhar e cancelar um pedido elegível. Reservas, pedidos e ingressos persistem no navegador; os dados de cartão fictício não são armazenados. O cabeçalho e a identidade visual são compartilhados entre as telas.')
     s += tabela(['Situação', 'Dados ou ação de teste'], [
@@ -381,15 +382,16 @@ def gerar():
     for cu in range(1, 8):
         s += subcu(cu) + para(DESCRICOES_ALTA[cu])
         if cu == 6:
-            s += para('O botão Baixar PDF mantém a simulação por mensagem do protótipo original; não gera um arquivo de ingresso. A avaliação de leitura física do QR e sua taxa de acerto ainda dependem de teste com leitor real.')
+            s += para('O botão Baixar PDF gera um arquivo local, inclusive sem internet, com evento, titular, CPF mascarado, pedido e situação revalidada. Somente ingressos válidos de data atual ou futura incluem o QR Code vetorial; utilizados, cancelados e datas passadas geram documento de situação sem QR de entrada. O PDF registra a situação conhecida no aparelho no momento da exportação e não recebe atualizações automáticas. Falhas permitem tentar novamente. A avaliação de leitura física do QR e sua taxa de acerto ainda dependem de teste com leitor real.')
         s += figuras(cu, pr[cu])
     s += '\\subsection{Verificação funcional e limites do protótipo}\n'
-    s += para('A versão integrada foi submetida a 18 testes automatizados de integração, todos aprovados. A execução usou Playwright e um navegador Chromium disponível, diretamente em file://. O gerador produziu 37 capturas sem erros de JavaScript ou alertas de áreas de toque, posteriormente inspecionadas visualmente. Esses resultados são evidências técnicas e não substituem teste de usabilidade com pessoas.')
+    s += para('A versão integrada foi submetida a 23 testes automatizados de integração, todos aprovados. A execução usou Playwright e um navegador Chromium disponível, diretamente em file://. O gerador produziu 38 capturas sem erros de JavaScript ou alertas de áreas de toque, posteriormente inspecionadas visualmente. Os arquivos PDF de ingresso foram abertos, renderizados e conferidos. Esses resultados são evidências técnicas e não substituem teste de usabilidade com pessoas.')
     s += tabela(['Aspecto', 'Evidência verificada'], [
       ['Consulta e seleção', 'Filtros combinados, critérios preservados, vazio, falha recuperável, tipos esgotados, total imediato e reserva persistida'],
       ['Tempo e saldo', 'Aviso de 2 minutos, expiração, devolução de saldo, refazer seleção e disputa de estoque entre duas abas com Web Locks'],
       ['Identificação e pagamento', 'Erros por campo, reserva expirada sem cobrança, PIX pendente/expirado, cartão aprovado/recusado e timeout sem duplicação'],
       ['Emissão e consulta', 'Ingresso único por unidade aprovada, recarga sem duplicação, consulta pelo CPF, QR offline e segunda leitura recusada'],
+      ['PDF do ingresso', 'Download local e offline, estados sem QR, revalidação durante geração, falha recuperável, nomes extensos e saída da tela sem download tardio'],
       ['Cancelamento', 'Consulta, impedimentos, desistência, falha recuperável, uso ocorrido após revisão e protocolo sem duplicação'],
       ['Interface', 'Larguras 360, 375 e 430 px; claro/escuro; ausência de rolagem horizontal; um h1; toque mínimo e contraste dos pares usados'],
       ['Condições especiais', 'Armazenamento bloqueado com aviso e funcionamento em memória; compra gratuita sem solicitação de reembolso'],
@@ -417,7 +419,7 @@ def gerar():
       ['P4', 'Não havia pedido persistente nem proteção explícita contra repetir pagamento.', 'H5, H9, H13', '4', 'Pedido e tentativas separados; pendente bloqueia cobrança; emissão única.'],
       ['P5', 'Local e titular do ingresso exigiam rolagem para identificação.', 'H6, H14, H16', '2', 'Resumo junto ao QR; verificação do estado normal em 360 por 640 px.'],
       ['P6', 'Faltava caminho para cancelar e conhecer a situação do reembolso.', 'H3, H9, H15', '3', 'Consulta, regras, revisão, desistência, revalidação e protocolo.'],
-      ['P7', 'Baixar PDF não gera arquivo; é uma simulação por mensagem.', 'H1, H2', '2', 'Limitação ainda presente e explicitada no relatório.'],
+      ['P7', 'Baixar PDF apenas exibia mensagem, sem gerar arquivo.', 'H1, H2', '2', 'Resolvido com exportação local e offline, situação revalidada e QR vetorial para ingressos válidos.'],
     ]
     s += tabela(['ID', 'Problema observado', 'Heurísticas', 'Sev.', 'Situação / solução'], achados,
                 '|>{\\raggedright\\arraybackslash}p{.65cm}|>{\\raggedright\\arraybackslash}p{4.65cm}|>{\\raggedright\\arraybackslash}p{1.9cm}|>{\\raggedright\\arraybackslash}p{.65cm}|>{\\raggedright\\arraybackslash}p{5.6cm}|', longa=True)
@@ -428,14 +430,14 @@ def gerar():
 \item Reservar, observar o contador e o aviso; expirar e tentar refazer a seleção.
 \item Informar nome e CPF incorretos, corrigir, escolher pagamento, revisar e editar antes de confirmar.
 \item Acompanhar aprovação, recusa, timeout e PIX expirado; verificar que pendência não autoriza nova cobrança.
-\item Localizar o ingresso pelo CPF, abrir QR no modo escuro e offline e simular duas leituras.
+\item Localizar o ingresso pelo CPF, abrir QR no modo escuro e offline, baixar o PDF e simular duas leituras. Conferir o documento após uso ou cancelamento.
 \item Consultar pedidos, desistir do cancelamento, cancelar um elegível e tentar cancelar após uso de um ingresso.
 \end{enumerate}
 '''
     s += para('Cada avaliador deve registrar tela, ação, problema, heurística, severidade e sugestão sem consultar os demais. Na reunião, o grupo deve consolidar duplicidades, registrar os participantes e a data e validar as prioridades. Esses registros e a aferição dos critérios com pessoas permanecem pendentes.')
     s += '\\section{Conclusão}\n'
     s += para('O projeto transformou a análise do TP1 em um protótipo móvel integrado, preservando a identificação por CPF e os dois tipos de ingresso. A organização em casos de uso permitiu conectar busca, avaliação do evento, reserva, compra, pagamento, emissão e cancelamento, mantendo uma identidade visual comum e caminhos de recuperação para os principais erros.')
-    s += para('A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 37 capturas e os 18 testes aprovados documentam o comportamento técnico da versão implementada. A inspeção preliminar identificou problemas tratados e uma limitação visível ainda presente: a exportação do PDF do ingresso é simulada.')
+    s += para('A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 38 capturas e os 23 testes aprovados documentam o comportamento técnico da versão implementada. Os problemas registrados na inspeção preliminar receberam tratamento, incluindo a substituição da mensagem de download por um PDF real gerado localmente e testado offline.')
     s += para('O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. A conclusão da entrega inclui receber os esboços em papel ausentes, validar as complementações de requisitos e a regra de cancelamento com os responsáveis e realizar a avaliação heurística independente. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.')
     s += '\\clearpage\n\\section*{Referências}\n\\addcontentsline{toc}{section}{Referências}\n'
     for ref in [
@@ -447,7 +449,7 @@ def gerar():
     ]: s += para(ref)
     s += '\\end{document}\n'
     (REL / 'TP2_IHC.tex').write_text(s, encoding='utf-8')
-    print(f'TeX criado. {len(originais)} requisitos preservados; {sum(map(len, NOVOS.values()))} complementados; 37 capturas em {sum(map(len, pr.values()))} pranchas.')
+    print(f'TeX criado. {len(originais)} requisitos preservados; {sum(map(len, NOVOS.values()))} complementados; 38 capturas em {sum(map(len, pr.values()))} pranchas.')
 
 def finalizar():
     corpo = PdfReader(OUT / 'TP2_IHC.pdf')

@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const fs = require('node:fs/promises');
+const { PDFDocument, PDFName, PDFArray, PDFRawStream, decodePDFRawStream } = require('../js/vendor/pdf-lib.min.js');
 const f = require('../capturas/fluxo');
 const url = pathToFileURL(path.resolve(__dirname, '../index.html')).href;
 let browser;
@@ -44,6 +46,120 @@ async function aprovarPix(page) {
   await page.click('#cu5-aprovar');
   await page.waitForSelector('a[href*="#ingresso/"]');
 }
+
+async function baixarPdf(page, nome) {
+  const aguardar = page.waitForEvent('download');
+  await page.click('#baixar-pdf');
+  const download = await aguardar;
+  assert.equal(await download.failure(), null);
+  assert.equal(download.suggestedFilename(), nome);
+  const pasta = path.resolve(__dirname, '../tmp/pdfs/ingressos');
+  await fs.mkdir(pasta, { recursive: true });
+  const arquivo = path.join(pasta, nome);
+  await download.saveAs(arquivo);
+  const bytes = await fs.readFile(arquivo);
+  assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+  const doc = await PDFDocument.load(bytes);
+  // Inspeciona os operadores reais do PDF: texto, QR vetorial e máscaras.
+  const streams = doc.getPages().flatMap(p => {
+    const conteudo = p.node.lookup(PDFName.of('Contents'));
+    const partes = conteudo instanceof PDFArray ? conteudo.asArray() : [conteudo];
+    return partes.map(r => Buffer.from(decodePDFRawStream(doc.context.lookup(r, PDFRawStream)).decode()).toString('latin1'));
+  }).join('\n');
+  return { doc, streams };
+}
+
+test('CU6 PDF: download válido em file://, recarga offline e QR vetorial', async () => {
+  const { page, ctx } = await abrir('ingresso/ENT-9M2D-7HXA');
+  await ctx.setOffline(true); await page.reload(); await page.waitForSelector('#baixar-pdf');
+  const { doc, streams } = await baixarPdf(page, 'ingresso-ENT-9M2D-7HXA.pdf');
+  assert.equal(doc.getPageCount(), 1);
+  assert.match(doc.getTitle(), /Válido/);
+  assert.ok((streams.match(/\nh\nf\n/g) || []).length > 300, 'QR desenhado com módulos vetoriais');
+  assert.ok(!streams.includes(Buffer.from('12345678909').toString('hex').toUpperCase()), 'CPF completo ausente');
+  await page.waitForFunction(() => document.querySelector('#cu6-pdf-status').textContent.includes('PDF preparado'));
+  assert.ok(await page.isEnabled('#baixar-pdf'));
+  await ctx.close();
+});
+
+test('CU6 PDF: utilizados, cancelados e datas passadas não exportam QR de entrada', async () => {
+  const { page, ctx } = await abrir();
+  for (const [codigo, status] of [['ENT-4C8B-1LZT', 'Utilizado'], ['ENT-2R6W-5NQE', 'Cancelado'], ['ENT-7F3K-2Q9P', 'Não utilizado']]) {
+    if (status === 'Não utilizado') await page.evaluate(() => {
+      const s = App.compras.atualizar();
+      s.pedidos.find(p => p.id === '48213').ingressos[0].data = '2020-01-01';
+      App.armazenamento.gravar('cu4.estado.v1', s); App.compras.atualizar();
+    });
+    await ir(page, 'ingresso/' + codigo, '#baixar-pdf');
+    const { doc, streams } = await baixarPdf(page, 'ingresso-' + codigo + '.pdf');
+    assert.ok(doc.getTitle().includes(status));
+    assert.equal((streams.match(/\nh\nf\n/g) || []).length, 1, 'Somente fundo de situação, sem módulos de QR');
+  }
+  await ctx.close();
+});
+
+test('CU6 PDF: uso ocorrido durante geração e falha recuperável', async () => {
+  const { page, ctx } = await abrir('ingresso/ENT-9M2D-7HXA');
+  await page.evaluate(() => {
+    window.criarPdfOriginal = PDFLib.PDFDocument.create;
+    PDFLib.PDFDocument.create = async function () { throw new Error('Falha de teste'); };
+  });
+  await page.click('#baixar-pdf');
+  await page.waitForFunction(() => document.querySelector('#cu6-pdf-status').textContent.includes('tentar novamente'));
+  assert.ok(await page.isEnabled('#baixar-pdf'));
+  await page.evaluate(() => {
+    PDFLib.PDFDocument.create = async function () {
+      PDFLib.PDFDocument.create = window.criarPdfOriginal;
+      App.armazenamento.gravar('cu6.situacoes', { 'ENT-9M2D-7HXA': { situacao: 'utilizado', utilizadoAs: '12:32' } });
+      return window.criarPdfOriginal();
+    };
+  });
+  const { doc, streams } = await baixarPdf(page, 'ingresso-ENT-9M2D-7HXA.pdf');
+  assert.match(doc.getTitle(), /Utilizado às 12:32/);
+  assert.equal((streams.match(/\nh\nf\n/g) || []).length, 1);
+  await ctx.close();
+});
+
+test('CU6 PDF: compra recém-aprovada, nomes extensos, acentos e outros alfabetos', async () => {
+  const { page, ctx } = await abrir();
+  await f.pagar(page); await aprovarPix(page);
+  const p = await pedidoNovo(page), codigo = p.ingressos[0].codigo;
+  await ir(page, 'ingresso/' + codigo, '#baixar-pdf');
+  const { doc } = await baixarPdf(page, 'ingresso-' + codigo + '.pdf');
+  assert.match(doc.getTitle(), /Válido/);
+  const teste = await page.evaluate(async () => {
+    var i = { ...App.dados.ingressos[0], titular: 'João Gonçalves ' + 'Conceição '.repeat(35) + '山田 🎟️', evento: { nome: 'São João - Música & Emoção', local: 'Praça da Estação', endereco: 'Avenida '.repeat(55) } };
+    var r = await App.pdfIngresso.gerar(i);
+    return Array.from(r.bytes);
+  });
+  const arquivo = path.resolve(__dirname, '../tmp/pdfs/ingressos/nome-longo.pdf');
+  await fs.writeFile(arquivo, Buffer.from(teste));
+  const longo = await PDFDocument.load(Uint8Array.from(teste));
+  assert.ok(longo.getPageCount() >= 2, 'Conteúdo longo ganha páginas sem ser cortado');
+  await ctx.close();
+});
+
+test('CU6 PDF: sair da tela durante geração não baixa arquivo da tela anterior', async () => {
+  const { page, ctx } = await abrir('ingresso/ENT-9M2D-7HXA');
+  const downloads = [];
+  page.on('download', d => downloads.push(d));
+  await page.evaluate(() => {
+    const original = PDFLib.PDFDocument.create;
+    const baixar = App.pdfIngresso.baixar;
+    App.pdfIngresso.baixar = function (...args) { window.pdfConcluido = baixar(...args); return window.pdfConcluido; };
+    PDFLib.PDFDocument.create = async () => {
+      await new Promise(resolve => { window.liberarPdf = resolve; });
+      return original();
+    };
+  });
+  await page.click('#baixar-pdf');
+  await ir(page, 'lista', '#cu1-busca');
+  await page.evaluate(() => window.liberarPdf());
+  // Espera a promessa inteira de geração, sem depender de um atraso fixo.
+  await page.evaluate(() => window.pdfConcluido);
+  assert.deepEqual(downloads, []);
+  await ctx.close();
+});
 test('CU1: filtros combinados, persistência na navegação, vazio, limpeza e recuperação', async () => {
   const { page, ctx } = await abrir();
   await page.click('.cu1-filtros summary');

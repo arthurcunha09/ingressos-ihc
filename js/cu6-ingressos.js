@@ -244,9 +244,7 @@
      T6.3 – Ingresso (QR Code)
      ================================================================== */
   function svgQrCode(ingresso) {
-    var qr = qrcode(0, 'M');
-    qr.addData('ENTRAAI|' + ingresso.codigo + '|EV' + ingresso.eventoId + '|' + ingresso.data);
-    qr.make();
+    var qr = App.pdfIngresso.qr(ingresso);
     var n = qr.getModuleCount();
     var margem = 1;                     // o cartão branco completa a zona de silêncio
     var total = n + margem * 2;
@@ -342,6 +340,7 @@
           '</dl></section>' +
 
         '<button type="button" class="botao botao--secundario botao--bloco" id="baixar-pdf">' + App.icone('download') + 'Baixar PDF</button>' +
+        '<p id="cu6-pdf-status" class="campo__dica" role="status" aria-live="polite"></p>' +
         '<nav class="cu4-links" aria-label="Pedido"><a href="#compras">Consultar compra e cancelamento</a></nav>' +
 
         '<details class="ferramentas-teste"' + (mensagem ? ' open' : '') + '><summary>' + App.icone('ferramenta') + '&nbsp;Ferramentas do protótipo</summary>' +
@@ -353,8 +352,20 @@
 
       tela.querySelector('h1').setAttribute('tabindex', '-1');
 
-      tela.querySelector('#baixar-pdf').addEventListener('click', function () {
-        App.toast('Simulação: o PDF do ingresso ' + ingresso.codigo + ' seria baixado agora.');
+      tela.querySelector('#baixar-pdf').addEventListener('click', async function () {
+        var botao = this, status = tela.querySelector('#cu6-pdf-status');
+        botao.disabled = true;
+        botao.setAttribute('aria-busy', 'true');
+        status.textContent = 'Preparando PDF…';
+        try {
+          var resultado = await App.pdfIngresso.baixar(ingresso, function () { return ativa && botao.isConnected; });
+          if (resultado) status.textContent = 'PDF preparado para download. Situação: ' + resultado.situacao + '. Confira os downloads do navegador.';
+        } catch (e) {
+          if (ativa && botao.isConnected) status.textContent = 'Não foi possível gerar o PDF. Toque em Baixar PDF para tentar novamente.';
+        } finally {
+          botao.disabled = false;
+          botao.removeAttribute('aria-busy');
+        }
       });
       tela.querySelector('#simular-portaria').addEventListener('click', simularPortaria);
       tela.querySelector('#simular-offline').addEventListener('click', function () {

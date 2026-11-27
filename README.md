@@ -33,7 +33,9 @@ Os sete casos de uso estão conectados: consultar eventos → detalhes → selec
 As datas são relativas ao dia de hoje: o evento e o ingresso marcados como "HOJE" funcionam em qualquer dia.
 Reservas, pedidos e ingressos comprados ficam salvos neste navegador, inclusive após recarregar. Para recomeçar do zero, limpe localStorage e sessionStorage do navegador. Sem permissão para salvar, a compra funciona em memória e avisa que será perdida ao fechar a página.
 
-Não há cobrança, PIX, validação de portaria ou reembolso reais. Um pagamento pendente deve ser acompanhado no mesmo pedido. Timeout não cria outra cobrança. O cancelamento usa uma **regra demonstrativa**: antes do início do evento e sem ingressos utilizados, para todo o pedido, com reembolso integral solicitado na mesma forma de pagamento. O botão de baixar PDF do CU6 continua sendo uma simulação.
+Não há cobrança, PIX, validação de portaria ou reembolso reais. Um pagamento pendente deve ser acompanhado no mesmo pedido. Timeout não cria outra cobrança. O cancelamento usa uma **regra demonstrativa**: antes do início do evento e sem ingressos utilizados, para todo o pedido, com reembolso integral solicitado na mesma forma de pagamento.
+
+**Baixar PDF** gera um arquivo local de verdade, inclusive sem internet, com dados do evento, titular, CPF mascarado, pedido e situação conhecida neste aparelho. Ingressos válidos incluem o mesmo QR Code da tela, em vetor, com margem branca. Utilizados, cancelados ou de datas passadas geram documento de situação sem QR de entrada. O estado é revalidado antes do download; um PDF já salvo registra a situação daquela exportação e não recebe atualizações automáticas. O arquivo continua sendo um ingresso fictício do protótipo acadêmico.
 
 ## Telas
 
@@ -67,7 +69,7 @@ npm run capturas
 As imagens vão para `screenshots/`. A viewport é de 375 × 667, mas as imagens saem em 2× (750 × 1334 px) para ficarem nítidas no relatório; `cu2-2-detalhes.png` mostra a página inteira. O script usa o Chromium do Playwright e, se ele não estiver instalado, usa o Chrome ou o Edge.
 Para capturar só um caso de uso, rode `node capturas/capturar.js cu6`.
 
-Os testes usam Playwright em `file://`, cobrindo compra completa, persistência, estoque, expiração, concorrência em duas abas com Web Locks, idempotência, cancelamento e QR offline. Também verificam larguras 360/375/430 e temas claro/escuro. Testes de usabilidade com pessoas, leitura de QR na portaria e Safari físico permanecem verificações separadas.
+Os 23 testes usam Playwright em `file://`, cobrindo compra completa, persistência, estoque, expiração, concorrência em duas abas com Web Locks, idempotência, cancelamento e QR offline. Verificam o download efetivo do PDF, seus estados, mudanças durante a geração, falha recuperável, saída da tela e nomes extensos com acentos/outros alfabetos. Também verificam larguras 360/375/430 e temas claro/escuro. Testes de usabilidade com pessoas, leitura de QR na portaria e Safari físico permanecem verificações separadas.
 
 ## Estrutura
 
@@ -82,6 +84,7 @@ js/cuN-*.js             telas de cada caso de uso
 js/data-cuN.js          dados próprios de cada caso de uso
 js/data-cu4.js          integração local: reservas, pedidos, tentativas, estoque e ingressos
 js/vendor/qrcode.js     gerador de QR Code (MIT, Kazuhiko Arase)
+js/vendor/pdf-lib.min.js gerador local de PDF 1.17.1 (MIT; licença na mesma pasta)
 capturas/               script do Playwright e uma lista de capturas por caso de uso
 modelos/                arquivos-modelo para um caso de uso novo
 testes/                 testes de integração com Playwright e node:test
