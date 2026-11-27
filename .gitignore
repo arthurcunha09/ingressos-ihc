@@ -3,3 +3,10 @@ node_modules/
 *.pdf
 .DS_Store
 Thumbs.db
+
+# Relatório acadêmico: guardar fontes e entrega, sem intermediários LaTeX.
+tmp/
+relatorio/__pycache__/
+!relatorio/assets/*.pdf
+output/pdf/*
+!output/pdf/TP2_IHC_atualizado.pdf

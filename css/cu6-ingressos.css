@@ -170,3 +170,7 @@
 .dados-ingresso dt { color: var(--cor-texto-suave); font-size: 14px; }
 .dados-ingresso dd { margin: 0; font-weight: 600; }
 .dados-ingresso small { font-weight: 400; color: var(--cor-texto-suave); }
+
+/* R6.1: local e titular ficam junto ao QR, antes dos dados complementares. */
+.cu6-resumo-portaria { padding: 8px 10px; margin-bottom: 12px; border-radius: 10px; background: var(--cor-superficie); font-size: 14px; }
+.cu6-resumo-portaria p { margin: 0; overflow-wrap: anywhere; }

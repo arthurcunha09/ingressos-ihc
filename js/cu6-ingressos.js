@@ -41,6 +41,7 @@
     var ing = JSON.parse(JSON.stringify(base));
     var leitura = App.armazenamento.ler(CHAVE_SITUACOES, {})[ing.codigo];
     if (leitura) { ing.situacao = leitura.situacao; ing.utilizadoAs = leitura.utilizadoAs; }
+    if (App.compras) ing = App.compras.ingressoAtual(ing);
     var ev = App.dados.buscarEvento(ing.eventoId) || {};
     ing.evento = { nome: ev.nome, local: ev.local, endereco: ev.endereco, imagem: ev.imagem };
     return ing;
@@ -59,7 +60,7 @@
   function ingressosDoCpf(cpf) {
     if (semInternet()) {
       var copias = copiasOffline();
-      return Object.keys(copias).map(function (k) { return copias[k]; })
+      return Object.keys(copias).map(function (k) { return App.compras ? App.compras.ingressoAtual(copias[k]) : copias[k]; })
         .filter(function (i) { return i.cpf === cpf; });
     }
     return App.dados.ingressos.filter(function (i) { return i.cpf === cpf; }).map(montarIngresso);
@@ -205,7 +206,8 @@
       '<div role="tabpanel" id="painel-proximos" aria-labelledby="aba-proximos" tabindex="0">' +
         painel(proximos, 'Você não tem ingressos para os próximos eventos.') + '</div>' +
       '<div role="tabpanel" id="painel-historico" aria-labelledby="aba-historico" tabindex="0">' +
-        painel(historico, 'Ingressos utilizados e cancelados aparecem aqui.') + '</div>';
+        painel(historico, 'Ingressos utilizados e cancelados aparecem aqui.') + '</div>' +
+      '<nav class="cu4-links" aria-label="Compras"><a href="#compras">Minhas compras e cancelamentos</a></nav>';
 
     var abas = { proximos: tela.querySelector('#aba-proximos'), historico: tela.querySelector('#aba-historico') };
 
@@ -269,6 +271,7 @@
 
     if (offline) {
       ingresso = copiasOffline()[params.codigo];
+      if (ingresso && App.compras) ingresso = App.compras.ingressoAtual(ingresso);
     } else {
       var base = App.dados.ingressos.filter(function (i) { return i.codigo === params.codigo; })[0];
       ingresso = base && montarIngresso(base);
@@ -319,6 +322,11 @@
           '<span class="texto-suave" id="status-tela" aria-live="polite"></span>' +
         '</div>' +
 
+        '<div class="cu6-resumo-portaria" aria-label="Identificação para a portaria">' +
+          '<p><strong>Local:</strong> ' + esc(ingresso.evento.local) + '</p>' +
+          '<p><strong>Titular:</strong> ' + esc(ingresso.titular) + '</p>' +
+        '</div>' +
+
         (valido ? '<div class="aviso aviso--info dica-brilho">' + App.icone('sol') +
           '<div><strong>Aumente o brilho da tela</strong>Assim o leitor da portaria lê o QR Code mais rápido.</div></div>' : '') +
 
@@ -334,6 +342,7 @@
           '</dl></section>' +
 
         '<button type="button" class="botao botao--secundario botao--bloco" id="baixar-pdf">' + App.icone('download') + 'Baixar PDF</button>' +
+        '<nav class="cu4-links" aria-label="Pedido"><a href="#compras">Consultar compra e cancelamento</a></nav>' +
 
         '<details class="ferramentas-teste"' + (mensagem ? ' open' : '') + '><summary>' + App.icone('ferramenta') + '&nbsp;Ferramentas do protótipo</summary>' +
           '<div class="grupo-botoes">' +
@@ -357,7 +366,10 @@
 
     /* R6.2 – leitura simulada na portaria */
     function simularPortaria() {
-      if (ingresso.situacao === 'valido') {
+      if (App.compras) ingresso = App.compras.ingressoAtual(ingresso);
+      if (ingresso.situacao === 'valido' && App.util.jaPassou(ingresso.data)) {
+        mensagem = { tipo: 'erro', titulo: 'Evento encerrado', texto: 'Este ingresso é de uma data passada. Entrada não permitida.' };
+      } else if (ingresso.situacao === 'valido') {
         var hora = App.util.horaAgora();
         var leituras = App.armazenamento.ler(CHAVE_SITUACOES, {});
         leituras[ingresso.codigo] = { situacao: 'utilizado', utilizadoAs: hora };
@@ -411,11 +423,16 @@
     desenhar();
     manterTelaAcesa();
     document.addEventListener('visibilitychange', aoMudarVisibilidade);
+    function aoAtualizarOutraAba(ev) {
+      if (ev.key === 'cu4.estado.v1' || ev.key === CHAVE_SITUACOES) App.renderizarNovamente();
+    }
+    window.addEventListener('storage', aoAtualizarOutraAba);
 
     return function aoSair() {
       ativa = false;
       liberarTela();
       document.removeEventListener('visibilitychange', aoMudarVisibilidade);
+      window.removeEventListener('storage', aoAtualizarOutraAba);
     };
   }, { titulo: 'Ingresso', voltarPara: 'meus-ingressos/lista' });
 })();

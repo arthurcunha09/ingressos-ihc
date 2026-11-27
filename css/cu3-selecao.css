@@ -1,0 +1,4 @@
+.cu3-quantidade { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 10px 0; }
+.cu3-quantidade button { width: 48px; padding: 0; font-size: 24px; }
+.cu3-quantidade output { min-width: 48px; text-align: center; font-size: 22px; font-weight: 800; }
+.cu3-total { display: flex; justify-content: space-between; margin: 16px 0 4px; font-size: 22px; }

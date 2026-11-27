@@ -4,7 +4,8 @@
   "private": true,
   "description": "Protótipo navegável (mobile) da plataforma de ingressos – TP2 de IHC (UFOP)",
   "scripts": {
-    "capturas": "node capturas/capturar.js"
+    "capturas": "node capturas/capturar.js",
+    "test": "node --test testes/integracao.js"
   },
   "devDependencies": {
     "playwright": "1.49.1",

@@ -1,0 +1,6 @@
+.cu7-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cu7-pedido { display: block; color: var(--cor-texto); text-decoration: none; margin: 0; }
+.cu7-pedido h3 { margin: 8px 0; font-size: 18px; }
+.cu7-pedido > span:last-child { color: var(--cor-link); font-weight: 700; }
+.cu7-subtitulo { font-size: 18px; margin: 24px 0 12px; }
+.cu7-formulario textarea { resize: vertical; }

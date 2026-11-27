@@ -1,2 +1,2 @@
-* text=auto eol=lf
-*.png binary
+# Evita conversão de finais de linha nos PDFs gerados pelo relatório.
+*.pdf binary

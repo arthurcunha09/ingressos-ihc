@@ -1,0 +1,21 @@
+/* Extensões do fluxo de compra; a paleta e o cabeçalho continuam comuns. */
+.cu4-relogio { position: sticky; top: var(--altura-cabecalho); z-index: 9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin: -16px -16px 12px; padding: 10px 16px; background: var(--cor-primaria-suave); color: var(--cor-texto); border-bottom: 1px solid var(--cor-borda); font-size: 14px; }
+.cu4-relogio strong { font-variant-numeric: tabular-nums; }
+.cu4-relogio [data-alerta-tempo] { color: var(--cor-erro); font-weight: 700; }
+.cu4-etapa { margin: 0 0 6px; font-size: 14px; color: var(--cor-texto-suave); }
+.cu4-resumo dl { margin: 8px 0 0; }
+.cu4-resumo dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.cu4-resumo dd { margin: 0; white-space: nowrap; }
+.cu4-total { margin-top: 6px; border-top: 1px solid var(--cor-borda); font-weight: 800; font-size: 18px; }
+.cu4-opcoes { border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 10px; margin: 0 0 16px; }
+.cu4-opcoes legend { font-weight: 700; }
+.cu4-opcoes label { display: flex; gap: 12px; align-items: center; min-height: 48px; cursor: pointer; }
+.cu4-opcoes input { width: 24px; height: 24px; accent-color: var(--cor-primaria); }
+.cu4-opcoes input:focus-visible { outline-offset: 4px; }
+.cu4-codigo { overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 15px; }
+.cu4-links { display: grid; gap: 8px; margin: 12px 0; }
+.cu4-links a { display: flex; align-items: center; min-height: 44px; }
+.cu4-armazenamento { margin-top: 12px; }
+.cu4-resumo, .cu4-codigo, .cu7-pedido { overflow-wrap: anywhere; }
+/* A zona do controle inclui o rótulo inteiro; o círculo conserva 24 px. */
+.cu4-opcoes label { position: relative; }

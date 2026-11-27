@@ -1,0 +1,522 @@
+[
+  {
+    "cu": 1,
+    "arquivo": "cu1-1-filtros.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu1-1.pdf",
+    "rotulo": "(a) Filtros e resultado (1/2)"
+  },
+  {
+    "cu": 1,
+    "arquivo": "cu1-1-filtros.png",
+    "vista": [
+      1050,
+      2384
+    ],
+    "prancha": "alta-cu1-1.pdf",
+    "rotulo": "(b) Filtros e resultado (2/2)"
+  },
+  {
+    "cu": 1,
+    "arquivo": "cu1-2-vazio.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu1-1.pdf",
+    "rotulo": "(c) Busca sem resultados"
+  },
+  {
+    "cu": 1,
+    "arquivo": "cu1-3-falha.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu1-1.pdf",
+    "rotulo": "(d) Falha de busca"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-1-lista.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu2-1.pdf",
+    "rotulo": "(a) Lista de eventos"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-2-detalhes.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu2-1.pdf",
+    "rotulo": "(b) Detalhes do evento (1/3)"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-2-detalhes.png",
+    "vista": [
+      1334,
+      2668
+    ],
+    "prancha": "alta-cu2-1.pdf",
+    "rotulo": "(c) Detalhes do evento (2/3)"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-2-detalhes.png",
+    "vista": [
+      2230,
+      3564
+    ],
+    "prancha": "alta-cu2-2.pdf",
+    "rotulo": "(d) Detalhes do evento (3/3)"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-3-esgotado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu2-2.pdf",
+    "rotulo": "(e) Meia esgotada"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-3b-todo-esgotado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu2-2.pdf",
+    "rotulo": "(f) Evento esgotado"
+  },
+  {
+    "cu": 2,
+    "arquivo": "cu2-4-erro.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu2-2.pdf",
+    "rotulo": "(g) Falha de carregamento"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-1-selecao.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-1.pdf",
+    "rotulo": "(a) Seleção e total (1/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-1-selecao.png",
+    "vista": [
+      698,
+      2032
+    ],
+    "prancha": "alta-cu3-1.pdf",
+    "rotulo": "(b) Seleção e total (2/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-2-reserva.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-1.pdf",
+    "rotulo": "(c) Resumo da reserva"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-3-esgotado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(d) Tipo esgotado (1/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-3-esgotado.png",
+    "vista": [
+      698,
+      2032
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(e) Tipo esgotado (2/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-4-indisponibilidade.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(f) Quantidade indisponível (1/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-4-indisponibilidade.png",
+    "vista": [
+      1040,
+      2374
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(g) Quantidade indisponível (2/2)"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-5-aviso-tempo.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(h) Aviso de 2 minutos"
+  },
+  {
+    "cu": 3,
+    "arquivo": "cu3-6-expirada.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu3-2.pdf",
+    "rotulo": "(i) Reserva expirada"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-1-identificacao.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu4-1.pdf",
+    "rotulo": "(a) Identificação (1/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-1-identificacao.png",
+    "vista": [
+      638,
+      1972
+    ],
+    "prancha": "alta-cu4-1.pdf",
+    "rotulo": "(b) Identificação (2/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-2-campos-invalidos.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu4-1.pdf",
+    "rotulo": "(c) Dados inválidos (1/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-2-campos-invalidos.png",
+    "vista": [
+      768,
+      2102
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(d) Dados inválidos (2/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-3-pagamento.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(e) Forma de pagamento"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-4-revisao.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(f) Revisão final (1/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-4-revisao.png",
+    "vista": [
+      978,
+      2312
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(g) Revisão final (2/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-5-cartao-escuro.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(h) Cartão no modo escuro (1/2)"
+  },
+  {
+    "cu": 4,
+    "arquivo": "cu4-5-cartao-escuro.png",
+    "vista": [
+      816,
+      2150
+    ],
+    "prancha": "alta-cu4-2.pdf",
+    "rotulo": "(i) Cartão no modo escuro (2/2)"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-1-pix-pendente.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu5-1.pdf",
+    "rotulo": "(a) PIX pendente (1/2)"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-1-pix-pendente.png",
+    "vista": [
+      1258,
+      2592
+    ],
+    "prancha": "alta-cu5-1.pdf",
+    "rotulo": "(b) PIX pendente (2/2)"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-2-aprovado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu5-1.pdf",
+    "rotulo": "(c) Pagamento aprovado (1/2)"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-2-aprovado.png",
+    "vista": [
+      754,
+      2088
+    ],
+    "prancha": "alta-cu5-2.pdf",
+    "rotulo": "(d) Pagamento aprovado (2/2)"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-3-recusado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu5-2.pdf",
+    "rotulo": "(e) Pagamento recusado"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-4-falha-comunicacao.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu5-2.pdf",
+    "rotulo": "(f) Falha de comunicação"
+  },
+  {
+    "cu": 5,
+    "arquivo": "cu5-5-pix-expirado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu5-2.pdf",
+    "rotulo": "(g) PIX expirado"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-1-cpf.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-1.pdf",
+    "rotulo": "(a) Informar CPF"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-2-cpf-invalido.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-1.pdf",
+    "rotulo": "(b) CPF inválido"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-2b-cpf-sem-ingressos.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-1.pdf",
+    "rotulo": "(c) CPF sem ingressos"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-3-lista.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(d) Próximos ingressos"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-3b-historico.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(e) Histórico"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-4-ingresso.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(f) Ingresso com QR Code"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-5-utilizado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(g) Ingresso utilizado"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-6-ingresso-modo-escuro.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(h) QR no modo escuro"
+  },
+  {
+    "cu": 6,
+    "arquivo": "cu6-7-offline.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu6-2.pdf",
+    "rotulo": "(i) Ingresso sem internet"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-1-consulta.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu7-1.pdf",
+    "rotulo": "(a) Consulta de pedidos (1/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-1-consulta.png",
+    "vista": [
+      1194,
+      2528
+    ],
+    "prancha": "alta-cu7-1.pdf",
+    "rotulo": "(b) Consulta de pedidos (2/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-2-revisao.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu7-1.pdf",
+    "rotulo": "(c) Revisão de cancelamento (1/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-2-revisao.png",
+    "vista": [
+      846,
+      2180
+    ],
+    "prancha": "alta-cu7-2.pdf",
+    "rotulo": "(d) Revisão de cancelamento (2/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-3-confirmado.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu7-2.pdf",
+    "rotulo": "(e) Cancelamento confirmado (1/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-3-confirmado.png",
+    "vista": [
+      352,
+      1686
+    ],
+    "prancha": "alta-cu7-2.pdf",
+    "rotulo": "(f) Cancelamento confirmado (2/2)"
+  },
+  {
+    "cu": 7,
+    "arquivo": "cu7-4-inelegivel.png",
+    "vista": [
+      0,
+      1334
+    ],
+    "prancha": "alta-cu7-2.pdf",
+    "rotulo": "(g) Pedido inelegível"
+  }
+]

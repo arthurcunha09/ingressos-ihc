@@ -1,0 +1,705 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{mathptmx}
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\usepackage{setspace,graphicx,tabularx,array,longtable,caption,titlesec,needspace,hyperref}
+\hypersetup{hidelinks,pdftitle={Trabalho Prático 02 - Plataforma de Ingressos},pdfauthor={Grupo CSI450}}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{tocdepth}{3}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\renewcommand{\contentsname}{SUMÁRIO}
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
+\captionsetup{font=normalsize,labelfont=normalfont,justification=justified,singlelinecheck=false}
+\newcommand{\responsavel}[1]{\noindent\textbf{Responsável:} #1\par\nopagebreak[4]\vspace{3pt}\nopagebreak[4]}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\section{Introdução}
+Este documento apresenta o segundo trabalho prático da disciplina de Interação Humano-Computador. Ele dá continuidade ao Trabalho Prático 01, no qual foram elaborados os casos de uso, o modelo de domínio, os diagramas de sequência de sistema e a análise hierárquica de tarefas (HTA) de uma plataforma online de compra de ingressos para eventos (cinema, teatro, shows etc.).
+
+\subsection{Objetivos}
+O objetivo desta etapa é transformar a análise do TP1 em um projeto de interação e avaliá-lo. As etapas incluem o levantamento de requisitos no template Volere (Atividade 7), cenários positivos e negativos (Atividade 8), protótipos de baixa e alta fidelidade (Atividades 9 e 10) e avaliação heurística (Atividade 14).
+
+Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Esboços em papel ainda não fornecidos e avaliações com pessoas não são apresentados como concluídos.
+
+\section{Requisitos (Atividade 7)}
+Os requisitos são registrados no template Volere. Os requisitos gerais valem para toda a plataforma; os específicos citam os gerais em vez de repeti-los. RG01 a RG04, R2.1 a R2.3, R3.1 a R3.3 e R6.1 a R6.3 foram preservados. R1, R4, R5 e R7 complementam as lacunas com base na especificação do TP1 e no comportamento implementado.
+
+\subsection{Requisitos gerais}
+\subsubsection{Perfis de usuário}
+{\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{5.1cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Perfil} & \textbf{Uso} & \textbf{Implicação para o design} \\ \hline
+Comprador casual (maioria) & Poucas vezes por ano & Fluxo guiado e confirmações claras \\ \hline
+Comprador frequente & Várias vezes por mês & Atalhos, como lembrar o CPF no aparelho \\ \hline
+Estudante (meia-entrada) & Variável & Regras da meia visíveis na compra e no ingresso \\ \hline
+\end{tabularx}
+}
+
+\subsubsection{Requisitos}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{RG01 - Ambiental (técnico)} \\ \hline
+Caso de uso \# & Todos \\ \hline
+Descrição & Funcionar no navegador do celular (interface exclusivamente mobile). \\ \hline
+Razão & Os cenários dos Casos de Uso 1 e 6 acontecem no celular, e o grupo decidiu não projetar interface para computador. \\ \hline
+Fonte & Cenários do TP1; decisão do grupo \\ \hline
+Critério de satisfação & Nenhuma tela exige rolagem horizontal entre 360 e 430 px de largura, no Chrome e no Safari para celular. \\ \hline
+Materiais de apoio & Cenários do TP1 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{RG02 - Ambiental (físico)} \\ \hline
+Caso de uso \# & Todos \\ \hline
+Descrição & Poder ser usado com uma mão, com barulho e com luz variável. \\ \hline
+Razão & O site é usado em filas, na rua e no transporte. \\ \hline
+Fonte & Cenário do Caso de Uso 6 \\ \hline
+Critério de satisfação & Botões com área de toque de pelo menos 44 $\times$ 44 px, contraste de pelo menos 4,5:1 e nenhuma informação transmitida só por som. \\ \hline
+Materiais de apoio & WCAG 2.1 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{RG03 - Usuário} \\ \hline
+Caso de uso \# & Todos \\ \hline
+Descrição & Poder ser usado por compradores casuais, sem treinamento nem cadastro. \\ \hline
+Razão & A maioria dos usuários é casual, e o TP1 definiu a identificação só por CPF. \\ \hline
+Fonte & Perfis de usuário; slide 08 \\ \hline
+Critério de satisfação & De 5 pessoas que nunca usaram o site, pelo menos 4 compram um ingresso sem ajuda em até 5 min. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 4 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{RG04 - Dados} \\ \hline
+Caso de uso \# & Casos de Uso 4, 6 e 7 \\ \hline
+Descrição & Validar o CPF (11 dígitos e dígito verificador), que é o único vínculo entre comprador, pedidos e ingressos. \\ \hline
+Razão & Um CPF digitado errado faz o comprador perder o acesso aos ingressos. \\ \hline
+Fonte & Fluxos alternativos dos Casos de Uso 6 e 7 \\ \hline
+Critério de satisfação & Aceita o CPF com ou sem pontuação e rejeita um CPF inválido com mensagem ao lado do campo. \\ \hline
+Materiais de apoio & Modelo de domínio \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\subsubsection{Limitação conhecida}
+Como definido no TP1, o acesso aos ingressos usa apenas o CPF. Quem souber o CPF de alguém consegue abrir os ingressos dessa pessoa. A decisão foi mantida para não alterar os demais casos de uso; uma melhoria futura seria pedir também o número do pedido.
+
+\Needspace{9\baselineskip}
+\subsection{Consultar eventos (Caso de Uso 1)}
+\responsavel{Charlie Magri Ferreira Brasil}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R1.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 1 \\ \hline
+Descrição & Permitir pesquisar eventos combinando nome, categoria, local ou cidade e data. Apresentar nome, data, horário, local, menor preço disponível e disponibilidade de cada resultado. \\ \hline
+Razão & O comprador busca eventos por interesse, localização e tempo disponível, como no cenário do TP1. \\ \hline
+Fonte & Caso de Uso 1, passos 2 a 6; cenário de busca pelo celular \\ \hline
+Critério de satisfação & Os quatro critérios podem ser combinados. Cada evento retornado satisfaz todos os critérios preenchidos; os filtros vazios não restringem a busca. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 1; DSS de consulta \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: Charlie Magri Ferreira Brasil \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R1.2 - Usabilidade (recuperação de erro)} \\ \hline
+Caso de uso \# & Caso de Uso 1 \\ \hline
+Descrição & Manter os critérios preenchidos quando não houver resultados ou ocorrer falha, com alternativas para limpar, ajustar e tentar novamente. \\ \hline
+Razão & O usuário não deve repetir toda a digitação para corrigir uma busca. \\ \hline
+Fonte & Fluxos alternativos 5a a 8a do Caso de Uso 1 \\ \hline
+Critério de satisfação & Busca sem resultados mostra mensagem específica e botão para limpar. Uma falha mostra Tentar novamente, e os critérios são preservados. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 1, plano 3 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: Charlie Magri Ferreira Brasil \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\Needspace{9\baselineskip}
+\subsection{Visualizar detalhes do evento (Caso de Uso 2)}
+\responsavel{Luan Ferreira Machado}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R2.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 2 \\ \hline
+Descrição & Apresentar, para cada tipo de ingresso (inteira e meia-entrada), o preço em reais e a quantidade disponível, e avisar quando um tipo ou todos estiverem esgotados. \\ \hline
+Razão & O usuário avalia se o evento cabe no orçamento da família e se há ingressos suficientes. \\ \hline
+Fonte & Cenário e fluxo alternativo 7 do Caso de Uso 2 \\ \hline
+Critério de satisfação & Cada tipo aparece com preço (R\$) e quantidade lado a lado; um tipo esgotado é marcado como ``Esgotado'' sem esconder os demais. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 2, tarefa 3 \\ \hline
+Histórico & Luan, 07/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R2.2 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 2 \\ \hline
+Descrição & A quantidade de ingressos é um dado volátil; o sistema deve mostrar o valor mais recente no momento da consulta. \\ \hline
+Razão & Evitar que o usuário decida com base em uma disponibilidade que já mudou. \\ \hline
+Fonte & Caso de Uso 2, passo 7 \\ \hline
+Critério de satisfação & A quantidade exibida corresponde ao registro mais recente no momento da consulta; ao atualizar a página, um tipo esgotado nunca aparece como disponível. \\ \hline
+Materiais de apoio & Modelo de domínio \\ \hline
+Histórico & Luan, 07/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R2.3 - Usabilidade (recuperação de erro)} \\ \hline
+Caso de uso \# & Caso de Uso 2 \\ \hline
+Descrição & Apresentar mensagens de erro claras quando não for possível carregar os detalhes do evento, com opção de tentar novamente ou voltar à lista. \\ \hline
+Razão & O usuário precisa entender o problema e saber como continuar. \\ \hline
+Fonte & Fluxos alternativos 3 e 4 do Caso de Uso 2 \\ \hline
+Critério de satisfação & Toda falha mostra uma mensagem dizendo que os detalhes não puderam ser carregados, com os botões ``Tentar novamente'' e ``Voltar à lista''. Com conexão estável, os detalhes abrem em até 3 s. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 2, plano 0 \\ \hline
+Histórico & Luan, 07/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\Needspace{9\baselineskip}
+\subsection{Selecionar ingressos (Caso de Uso 3)}
+\responsavel{Pedro Augusto Martins Pereira}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R3.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 3 \\ \hline
+Descrição & Mostrar inteira e meia na mesma tela, cada uma com preço, seletor de quantidade ( - e +) e subtotal. O valor total é atualizado a cada mudança. A regra da meia-entrada aparece junto ao tipo. \\ \hline
+Razão & O usuário costuma comprar para um grupo misto e quer saber o total antes de pagar. \\ \hline
+Fonte & Caso de Uso 3, passos 2 a 5 \\ \hline
+Critério de satisfação & Selecionar 3 inteiras e 1 meia em até 6 toques. O total muda em até 1 s após cada toque. O botão de confirmar fica desativado enquanto a quantidade total for zero. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 3, tarefa 3 \\ \hline
+Histórico & Pedro Pereira, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R3.2 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 3 \\ \hline
+Descrição & Ao confirmar, verificar a disponibilidade e reservar os ingressos por 10 min. Enquanto a reserva vale, eles ficam indisponíveis para os outros compradores; ao expirar, voltam ao estoque. \\ \hline
+Razão & O usuário tem medo de que os ingressos acabem enquanto decide. \\ \hline
+Fonte & Caso de Uso 3, passos 6 e 7, e fluxo alternativo 6 \\ \hline
+Critério de satisfação & O mesmo ingresso nunca fica reservado para dois compradores. Se faltar ingresso, o sistema informa quantos restam de cada tipo e mantém a seleção para ajuste. \\ \hline
+Materiais de apoio & DSS do Caso de Uso 3 \\ \hline
+Histórico & Pedro Pereira, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R3.3 - Usabilidade (visibilidade do status)} \\ \hline
+Caso de uso \# & Caso de Uso 3 \\ \hline
+Descrição & Mostrar no resumo, e em todas as telas até o pagamento, o tempo restante da reserva, com aviso antes de ela expirar. \\ \hline
+Razão & O usuário precisa saber quanto tempo tem para decidir e pagar. \\ \hline
+Fonte & Cenário do Caso de Uso 3 \\ \hline
+Critério de satisfação & Contador regressivo (mm:ss) sempre visível sem rolagem. Aviso quando faltarem 2 min. Ao expirar, uma mensagem explica o motivo e oferece refazer a seleção com as mesmas quantidades em 1 toque. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 3, tarefa 5 \\ \hline
+Histórico & Pedro Pereira, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+Na implementação acadêmica, a disputa de saldo foi verificada entre duas abas com armazenamento compartilhado e Web Locks. Sem essa API, a demonstração é restrita a uma aba. A garantia entre compradores em aparelhos diferentes exige um servidor e não é afirmada para este protótipo.
+
+\Needspace{9\baselineskip}
+\subsection{Realizar compra (Caso de Uso 4)}
+\responsavel{Arthur Pinheiro Brandão Silva}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R4.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 4 \\ \hline
+Descrição & Apresentar a seleção e o total; solicitar nome e CPF do comprador e permitir corrigir a seleção, a identificação e o pagamento antes de confirmar. \\ \hline
+Razão & Um erro de evento, quantidade ou CPF pode impedir o uso dos ingressos e deve ser percebido antes do pagamento. \\ \hline
+Fonte & Caso de Uso 4, passos 2 a 7 e alternativa 4a \\ \hline
+Critério de satisfação & A revisão mostra evento, data, horário, tipos, quantidades, total, comprador e forma de pagamento. Cada etapa tem caminho de edição. Nome vazio ou CPF inválido gera mensagem ao lado do campo, conforme RG04. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 4, tarefas 1, 2 e 4 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: Arthur Pinheiro Brandão Silva \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R4.2 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 4 \\ \hline
+Descrição & Revalidar a reserva e a identificação antes de registrar o pedido e solicitar o pagamento. Manter o mesmo pedido ao repetir uma tentativa recusada durante a validade da reserva. \\ \hline
+Razão & Evitar cobrança sobre uma reserva expirada e conservar a referência usada para acompanhar a compra. \\ \hline
+Fonte & Caso de Uso 4, passo 8, alternativas 8b e 9a \\ \hline
+Critério de satisfação & Reserva vencida antes do envio não cria cobrança. Pedido registrado conserva seu número após recarga. Se houver recusa e reserva válida, trocar o método cria outra tentativa no mesmo pedido. \\ \hline
+Materiais de apoio & Modelo de domínio; DSS do Caso de Uso 4 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: Arthur Pinheiro Brandão Silva \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R4.3 - Usabilidade (visibilidade e prevenção de erro)} \\ \hline
+Caso de uso \# & Caso de Uso 4 \\ \hline
+Descrição & Exibir o total completo antes da autorização, manter a situação do pedido visível e impedir nova cobrança enquanto uma tentativa estiver pendente. \\ \hline
+Razão & A ausência de resposta não deve levar o comprador a pagar novamente por engano. \\ \hline
+Fonte & Cenário do Caso de Uso 4; alternativa 9b; heurísticas H11 e H13 \\ \hline
+Critério de satisfação & O total inclui taxas explícitas, iguais a R\$ 0,00 no protótipo. Após confirmar, a tela diferencia pendente, pago, recusado e expirado. Repetir confirmação ou recarregar não duplica pedido, cobrança pendente ou ingressos. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 4, plano 5; contrato com CU5 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: Arthur Pinheiro Brandão Silva \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\Needspace{9\baselineskip}
+\subsection{Processar pagamento (Caso de Uso 5)}
+\responsavel{William Andrade Nunes}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R5.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 5 \\ \hline
+Descrição & Processar de forma simulada pagamentos por PIX ou cartão, apresentando aprovação, recusa, pendência e falha de comunicação. Somente a aprovação libera ingressos. \\ \hline
+Razão & O comprador precisa distinguir um pedido pago de uma tentativa ainda não confirmada. \\ \hline
+Fonte & Caso de Uso 5, passos 1 a 10 e alternativas 3a e 3b \\ \hline
+Critério de satisfação & Cartão fictício pode produzir aprovação, recusa ou verificação pendente. PIX permanece pendente até confirmação simulada ou expiração. Uma tentativa sem aprovação não emite ingresso. \\ \hline
+Materiais de apoio & DSS e HTA do Caso de Uso 5 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: William Andrade Nunes \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R5.2 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 5 \\ \hline
+Descrição & Associar as tentativas ao pedido e tornar a confirmação e a emissão repetíveis sem duplicar seus efeitos. Não persistir número, validade ou código de segurança do cartão. \\ \hline
+Razão & Reconsultas e respostas repetidas não podem multiplicar ingressos nem o consumo de estoque; dados financeiros não são necessários ao histórico do protótipo. \\ \hline
+Fonte & Modelo de domínio: Pedido e Pagamento; CU4, alternativa 9b \\ \hline
+Critério de satisfação & Aprovar duas vezes o mesmo pedido emite somente os ingressos correspondentes às quantidades selecionadas. Recarga mantém a situação. O armazenamento não contém número, validade nem CVV do cartão. \\ \hline
+Materiais de apoio & Modelo de domínio; integração entre CU4, CU5 e CU6 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: William Andrade Nunes \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R5.3 - Usabilidade (recuperação de erro)} \\ \hline
+Caso de uso \# & Caso de Uso 5 \\ \hline
+Descrição & Explicar recusas, incertezas e expiração do PIX, preservando caminhos seguros para acompanhar ou tentar outro método. \\ \hline
+Razão & Timeout não comprova recusa. O usuário deve saber quando aguardar e quando pode repetir uma tentativa. \\ \hline
+Fonte & Fluxos alternativos 3a, 3b e 4a do Caso de Uso 5 \\ \hline
+Critério de satisfação & Recusa com reserva válida oferece outro método no mesmo pedido. Timeout mantém o pedido em verificação e bloqueia nova cobrança. PIX exibe prazo; ao expirar, libera a reserva e não emite ingressos. \\ \hline
+Materiais de apoio & HTAs dos Casos de Uso 4 e 5; H9, H12 e H13 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: William Andrade Nunes \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\Needspace{9\baselineskip}
+\subsection{Emitir e consultar ingresso (Caso de Uso 6)}
+\responsavel{Arthur Cunha de Paula}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R6.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 6 \\ \hline
+Descrição & Listar os ingressos válidos do CPF, com o evento do dia em destaque. Exibir cada ingresso com QR Code único, evento, data, local, tipo e titular. \\ \hline
+Razão & Na portaria, o usuário precisa achar rápido o ingresso de hoje. \\ \hline
+Fonte & Caso de Uso 6, passos 1 a 6 \\ \hline
+Critério de satisfação & Do início ao QR Code em até 3 toques, além de digitar o CPF. Ingresso todo visível sem rolagem em 360 $\times$ 640 px. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 6 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R6.2 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 6 \\ \hline
+Descrição & A situação do ingresso (válido, utilizado ou cancelado) muda na leitura da portaria, e o uso é registrado uma única vez. \\ \hline
+Razão & O QR Code pode ser copiado por uma captura de tela. \\ \hline
+Fonte & Fluxo alternativo 8a do Caso de Uso 6 \\ \hline
+Critério de satisfação & A segunda leitura do mesmo código é sempre recusada e mostra o horário da primeira. \\ \hline
+Materiais de apoio & DSS do Caso de Uso 6 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R6.3 - Ambiental (físico e técnico)} \\ \hline
+Caso de uso \# & Caso de Uso 6 \\ \hline
+Descrição & O QR Code deve ser lido na portaria mesmo com pouca luz e sem internet. \\ \hline
+Razão & Portarias são escuras, e a rede fica congestionada em eventos lotados. \\ \hline
+Fonte & Cenário do Caso de Uso 6 \\ \hline
+Critério de satisfação & QR Code com pelo menos 60\% da largura da tela, preto sobre branco. Um ingresso já aberto antes aparece com o modo avião ligado. 95\% das leituras funcionam na primeira tentativa. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 6, tarefa 3 \\ \hline
+Histórico & Arthur Cunha, 25/11/2026 \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\Needspace{9\baselineskip}
+\subsection{Cancelar compra (Caso de Uso 7)}
+\responsavel{João Miguel Barros de Lacerda}
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R7.1 - Funcional} \\ \hline
+Caso de uso \# & Caso de Uso 7 \\ \hline
+Descrição & Consultar pedidos pelo CPF e apresentar situação, evento, ingressos, valor e elegibilidade para cancelamento, com explicação de eventuais impedimentos. \\ \hline
+Razão & O comprador precisa localizar a compra correta antes de desfazê-la. \\ \hline
+Fonte & Caso de Uso 7, passos 1 a 4 e alternativas 2a e 3a \\ \hline
+Critério de satisfação & CPF inválido recebe erro junto ao campo. CPF válido lista seus pedidos ou informa ausência de compras. Pedido inelegível informa o motivo e não oferece confirmação de cancelamento. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 7, tarefas 1 e 2; RG04 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: João Miguel Barros de Lacerda \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R7.2 - Usabilidade (controle e prevenção de erro)} \\ \hline
+Caso de uso \# & Caso de Uso 7 \\ \hline
+Descrição & Solicitar motivo e revisar os ingressos invalidados, valor e forma de devolução antes da confirmação definitiva; permitir manter a compra. \\ \hline
+Razão & O cancelamento afeta todos os ingressos do pedido e exige decisão informada. \\ \hline
+Fonte & Caso de Uso 7, passos 5 a 7 e alternativa 7a \\ \hline
+Critério de satisfação & A revisão identifica o pedido inteiro, o motivo, o valor integral e a mesma forma de pagamento. Manter minha compra retorna ao pedido sem cancelar nem solicitar reembolso. \\ \hline
+Materiais de apoio & HTA do Caso de Uso 7, tarefas 3 e 4; H3 e H15 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: João Miguel Barros de Lacerda \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+\par\noindent\begin{minipage}{\linewidth}\small
+\begin{tabularx}{\linewidth}{|>{\bfseries\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}\hline
+Requisito \# & \textbf{R7.3 - Dados} \\ \hline
+Caso de uso \# & Caso de Uso 7 \\ \hline
+Descrição & Revalidar a elegibilidade ao confirmar; invalidar ingressos, atualizar o pedido e registrar um protocolo único de reembolso solicitado. \\ \hline
+Razão & O ingresso pode ser utilizado entre a revisão e a confirmação. Uma repetição da solicitação não pode devolver estoque nem solicitar estorno outra vez. \\ \hline
+Fonte & Caso de Uso 7, passos 8 a 10 e alternativa 8b \\ \hline
+Critério de satisfação & Ingresso usado após a revisão bloqueia o cancelamento. Repetir um cancelamento concluído retorna o mesmo protocolo e não devolve estoque novamente. Compra gratuita é cancelada sem acionar reembolso. O cancelamento local prevalece sobre cópias offline conhecidas. \\ \hline
+Materiais de apoio & DSS do Caso de Uso 7; modelo de domínio; integração com CU6 \\ \hline
+Histórico & Complementação a partir do TP1, 26/11/2026; responsável pelo caso: João Miguel Barros de Lacerda \\ \hline
+\end{tabularx}\end{minipage}\par\vspace{12pt}
+
+O TP1 exige observar um prazo de cancelamento, mas não fixa um valor numérico. Para tornar o fluxo demonstrável, foi adotado cancelamento antes do início do evento, sem ingressos utilizados, com invalidação do pedido inteiro e reembolso integral solicitado na mesma forma de pagamento. Essa é uma regra demonstrativa, a validar pelo grupo.
+
+\section{Projeto Conceitual (Atividade 8)}
+Para cada cenário do TP1, foram gerados um cenário positivo, que mostra os benefícios do design, e um negativo, que imagina possíveis problemas. Os códigos entre parênteses relacionam os problemas aos requisitos que os evitam.
+
+\subsection{Modelo conceitual}
+\textbf{Modos de interação.} A plataforma combina instruindo, quando o usuário preenche filtros, escolhe quantidades e confirma ações, e explorando e procurando, quando navega pelos eventos sem ter um em mente.
+
+\textbf{Metáforas.} A compra segue a metáfora da bilheteria e do carrinho; a consulta segue a de uma carteira de ingressos, Meus ingressos.
+
+\textbf{Paradigma.} Aplicação web exclusivamente mobile, com o ingresso sempre no bolso, associada à computação pervasiva.
+
+\textbf{Divisão de tarefas.} O sistema reserva ingressos, calcula totais, valida o CPF e gera o QR Code; o usuário decide quantidades, forma de pagamento e confirma as operações.
+
+\textbf{Relação entre as funções.} Consultar e visualizar antecedem selecionar; uma reserva válida permite identificar o comprador e revisar a compra. O pagamento aprovado libera a emissão. A consulta de pedidos dá acesso ao acompanhamento e ao cancelamento elegível, que atualiza a situação dos ingressos.
+
+\Needspace{9\baselineskip}
+\subsection{Consultar eventos (Caso de Uso 1)}
+\responsavel{Charlie Magri Ferreira Brasil}
+\textbf{Positivo.} Charlie procura um show para o fim de semana pelo celular. Digita uma palavra do nome, escolhe a categoria, informa o local e seleciona a data. A busca combina os critérios e apresenta somente os eventos correspondentes, com horário, local, menor preço disponível e indicação de disponibilidade (R1.1). Ao abrir um evento e voltar, os critérios continuam preenchidos. Se a busca estiver restritiva demais, ele limpa os filtros em um toque e examina outras opções (R1.2).
+
+\textbf{Negativo.} Charlie encontra uma busca que só aceita o nome, embora ele saiba apenas o local e a data (R1.1). Depois de preencher os critérios, não recebe resultado nem explicação. Ao tentar novamente, os campos são apagados, e ele precisa redigitar tudo (R1.2). Uma falha aparece como Erro, sem saída. O design proposto evita esses problemas mantendo os critérios e oferecendo limpeza ou nova tentativa.
+
+\Needspace{9\baselineskip}
+\subsection{Visualizar detalhes do evento (Caso de Uso 2)}
+\responsavel{Luan Ferreira Machado}
+\textbf{Positivo.} João procura um passeio para a família no fim de semana. Pelo celular, abre a lista de eventos e escolhe um parque temático. Em poucos segundos, a página mostra descrição, atrações, data, horário e endereço, em seções bem identificadas. Na seção de ingressos, inteira e meia aparecem com preço e quantidade lado a lado, e ele vê que cabem no orçamento. Se quiser comparar com outro evento, volta à lista com um toque.
+
+\textbf{Negativo.} João seleciona o parque, mas a página demora e mostra apenas Erro, sem dizer o que fazer (R2.3). Na segunda tentativa, os detalhes abrem incompletos, e os preços de inteira e meia aparecem misturados, sem a quantidade de cada tipo (R2.1). A página diz que há ingressos, mas, ao atualizar, mostra tudo esgotado (R2.2). Sem encontrar como voltar à lista, ele desiste da plataforma (R2.3).
+
+\Needspace{9\baselineskip}
+\subsection{Selecionar ingressos (Caso de Uso 3)}
+\responsavel{Pedro Augusto Martins Pereira}
+\textbf{Positivo.} Pedro vai ao show da banda no sábado com a irmã e duas amigas, e uma delas é estudante. Na página do show, ele vê inteira e meia lado a lado, cada uma com seu preço, e a regra da meia logo abaixo. Ele toca três vezes no botão de adicionar inteira e uma vez no de meia, e o total muda na hora. Ao confirmar, o sistema confere a disponibilidade e mostra o resumo: 3 inteiras, 1 meia, o valor total e a reserva de 10 minutos, com o contador correndo. Pedro segue para o pagamento sabendo quanto tempo tem.
+
+\textbf{Negativo.} Pedro está no ônibus, segurando o celular com uma mão, e erra os botões de quantidade, que são pequenos (RG02). A tela só mostra o subtotal de um tipo por vez, sem o total, e não diz o que a amiga precisa apresentar para usar a meia (R3.1). Ao confirmar 3 inteiras, recebe só Quantidade indisponível, sem saber quantas restam, e a seleção é apagada (R3.2). Ele refaz com 2 inteiras, mas o resumo não diz por quanto tempo a reserva vale. Pedro sai para perguntar à irmã e, quando volta, a reserva expirou sem aviso (R3.3).
+
+\Needspace{9\baselineskip}
+\subsection{Realizar compra (Caso de Uso 4)}
+\responsavel{Arthur Pinheiro Brandão Silva}
+\textbf{Positivo.} Marina seleciona dois ingressos para um espetáculo com uma amiga. Confere o evento, a data, as quantidades e o total com taxas explícitas, informa nome e CPF e escolhe a forma de pagamento. Na revisão, percebe um dado incorreto e volta à identificação para corrigi-lo sem perder a reserva (R4.1). Confirma uma única vez e acompanha a situação do pedido. Após a aprovação simulada, guarda o número do pedido e abre os ingressos vinculados ao CPF (R4.2 e R4.3).
+
+\textbf{Negativo.} Marina digita o CPF errado e recebe uma mensagem genérica, sem indicação do campo (RG04). Enquanto tenta corrigir, a reserva expira, mas o sistema ainda permite enviar a cobrança (R4.2). Em outra tentativa, a tela fica sem resposta e ela confirma novamente, gerando dúvida sobre pagamento duplicado (R4.3). O fluxo proposto revalida a reserva, não cobra quando ela já venceu e acompanha o mesmo pedido enquanto a resposta é pendente.
+
+\Needspace{9\baselineskip}
+\subsection{Processar pagamento (Caso de Uso 5)}
+\responsavel{William Andrade Nunes}
+\textbf{Positivo.} William conclui a revisão e escolhe PIX. A tela mostra o prazo restante e informa que o código é demonstrativo. Enquanto a confirmação não chega, ele acompanha o mesmo pedido, sem nova cobrança. Ao simular a aprovação, o pedido muda para pago e cada ingresso recebe um código único (R5.1 e R5.2). Em uma tentativa recusada de cartão fictício, ele recebe explicação e pode trocar o método no mesmo pedido enquanto a reserva ainda vale (R5.3).
+
+\textbf{Negativo.} William recebe uma falha de comunicação e a plataforma a trata como se fosse recusa. Ele paga de novo, embora a primeira tentativa ainda possa ser aprovada (R5.2 e R5.3). Em outro momento, o PIX expira sem aviso, mas os ingressos aparecem como liberados (R5.1). O design mantém timeout em verificação, bloqueia duplicação, diferencia aprovação de pendência e libera a reserva quando o PIX vence.
+
+\Needspace{9\baselineskip}
+\subsection{Emitir e consultar ingresso (Caso de Uso 6)}
+\responsavel{Arthur Cunha de Paula}
+\textbf{Positivo.} Arthur vai a um festival em Belo Horizonte. Na véspera, abre Meus ingressos para conferir, e o ingresso fica salvo no celular. Na portaria, quase ninguém consegue usar a internet, mas o ingresso abre na hora, com o festival marcado como Hoje. O QR Code aparece grande, em preto sobre branco, e o leitor reconhece o código na primeira tentativa e a catraca confirma a entrada. Mais tarde, quando o celular volta a ter sinal, o ingresso aparece como Utilizado às 20h07.
+
+\textbf{Negativo.} Arthur chega à portaria às 21h, com a rede congestionada. O ingresso não abre, porque não ficou salvo no celular (R6.3). Ele digita o CPF com pontos e recebe só Dados inválidos (RG04). A lista mistura eventos antigos, e ele precisa rolar até achar o de hoje (R6.1). O QR Code é pequeno, e o leitor falha três vezes (R6.3). Quando finalmente lê, a catraca acusa Ingresso já utilizado: alguém tinha usado uma foto do código antes dele (R6.2).
+
+\Needspace{9\baselineskip}
+\subsection{Cancelar compra (Caso de Uso 7)}
+\responsavel{João Miguel Barros de Lacerda}
+\textbf{Positivo.} Lucas não poderá comparecer ao espetáculo. Abre Minhas compras, informa o CPF e encontra o pedido com indicação de elegibilidade. Lê as regras, informa o motivo e confere os ingressos que serão invalidados, o valor integral e a forma de devolução (R7.1 e R7.2). Depois de confirmar, recebe o protocolo, vê o pedido cancelado e o reembolso simulado solicitado. Os ingressos deixam de ser válidos também na cópia conhecida neste aparelho (R7.3).
+
+\textbf{Negativo.} Lucas encontra um botão Cancelar sem regras ou resumo e o aciona por engano (R7.2). Em outro pedido, um acompanhante utiliza o ingresso enquanto Lucas revisa a solicitação; se não houver revalidação, o sistema cancela uma compra já utilizada (R7.3). O design permite desistir antes da confirmação, revalida o uso e o prazo e informa o impedimento, mantendo a compra ativa quando o cancelamento não é permitido.
+
+\section{Protótipo de Baixa Fidelidade (Atividade 9)}
+Foram preservados os dois esboços já disponibilizados no relatório original. Nos demais casos, registra-se o fluxo que deverá ser representado em papel, sem atribuir ao participante a entrega de um desenho ainda não recebido.
+
+\Needspace{9\baselineskip}
+\subsection{Consultar eventos (Caso de Uso 1)}
+\responsavel{Charlie Magri Ferreira Brasil}
+\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Formulário de filtros, lista de resultados, busca vazia e recuperação de falha, mantendo os critérios.
+
+\Needspace{9\baselineskip}
+\subsection{Visualizar detalhes do evento (Caso de Uso 2)}
+\responsavel{Luan Ferreira Machado}
+O esboço original reúne a lista de eventos e os detalhes em uma única composição: no topo, eventos com dia e horário e filtros; no painel inferior, disponibilidade, data, horário, local, valor, atrações, descrição e imagem promocional. Na versão de alta fidelidade, essa composição foi adaptada a telas móveis sequenciais para atender RG01.
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{assets/baixa-cu2-0.png}
+\captionof{figure}{Protótipo de baixa fidelidade - Visualizar detalhes do evento (Responsável: Luan Ferreira Machado).}
+\end{minipage}\par\vspace{6pt}
+\Needspace{9\baselineskip}
+\subsection{Selecionar ingressos (Caso de Uso 3)}
+\responsavel{Pedro Augusto Martins Pereira}
+\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Seleção de inteira e meia, subtotal e total, resumo com contador, indisponibilidade e reserva expirada.
+
+\Needspace{9\baselineskip}
+\subsection{Realizar compra (Caso de Uso 4)}
+\responsavel{Arthur Pinheiro Brandão Silva}
+\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Identificação com nome e CPF, erros ao lado dos campos, escolha do pagamento, revisão e acesso ao pedido.
+
+\Needspace{9\baselineskip}
+\subsection{Processar pagamento (Caso de Uso 5)}
+\responsavel{William Andrade Nunes}
+\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Processamento, PIX pendente e prazo, aprovação, recusa com nova tentativa e falha de comunicação sem duplicação.
+
+\Needspace{9\baselineskip}
+\subsection{Emitir e consultar ingresso (Caso de Uso 6)}
+\responsavel{Arthur Cunha de Paula}
+O fluxo original tem três telas: informar CPF com teclado numérico e opção de lembrar no aparelho (T6.1); lista de ingressos com evento do dia em destaque e histórico separado (T6.2); ingresso com QR Code, titular, tipo, situação e acesso ao PDF (T6.3). As anotações em vermelho indicam erros e comportamentos que o papel não mostra.
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{assets/baixa-cu6-0.png}
+\captionof{figure}{Protótipo de baixa fidelidade - Emitir e consultar ingresso (Responsável: Arthur Cunha de Paula).}
+\end{minipage}\par\vspace{6pt}
+\Needspace{9\baselineskip}
+\subsection{Cancelar compra (Caso de Uso 7)}
+\responsavel{João Miguel Barros de Lacerda}
+\textbf{Situação:} esboço em papel ainda não disponibilizado. Fluxo previsto: Consulta por CPF, lista com elegibilidade, motivo, revisão, desistência, confirmação e protocolo de reembolso solicitado.
+
+\clearpage
+\section{Protótipo de Alta Fidelidade (Atividade 10)}
+O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:
+
+\url{https://github.com/arthurcunha09/ingressos-ihc}
+
+Foram incorporadas as 37 capturas disponíveis do software integrado. Imagens de página inteira aparecem em vistas sequenciais, identificadas por frações, para conservar a legibilidade e registrar conteúdos abaixo da dobra. Os recortes de visualização não alteram os PNGs originais. As legendas mantêm os responsáveis por caso de uso definidos no TP1.
+
+\subsection{Integração e dados de teste}
+O fluxo completo é consultar evento, abrir detalhes, selecionar e reservar, informar comprador, escolher pagamento, revisar, confirmar, acompanhar o pedido e abrir o ingresso. Minhas compras permite acompanhar e cancelar um pedido elegível. Reservas, pedidos e ingressos persistem no navegador; os dados de cartão fictício não são armazenados. O cabeçalho e a identidade visual são compartilhados entre as telas.
+
+{\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Situação} & \textbf{Dados ou ação de teste} \\ \hline
+CPF com ingressos de exemplo & 123.456.789-09 \\ \hline
+CPF válido sem compras iniciais & 111.444.777-35; pode ser usado para uma compra nova \\ \hline
+CPF inválido & 123.456.789-00 \\ \hline
+Cartão fictício & 4111 1111 1111 1111; validade futura; CVV 123 \\ \hline
+Tipo / evento esgotado & Evento 2: meia esgotada; evento 5: todos os tipos esgotados \\ \hline
+Estados especiais & Ferramentas do protótipo: falha, prazo, recusa, aprovação, expiração e leitura na portaria \\ \hline
+\end{tabularx}
+}
+
+As datas dos eventos são relativas ao dia de execução. Compra de evento futuro é recomendada para demonstrar todos os passos, inclusive elegibilidade de cancelamento. Os dados nas capturas são fictícios.
+
+\Needspace{9\baselineskip}
+\subsection{Consultar eventos (Caso de Uso 1)}
+\responsavel{Charlie Magri Ferreira Brasil}
+A consulta combina nome, categoria, local ou cidade e data; os critérios permanecem ao voltar de um evento. A listagem informa menor preço disponível e esgotamento. O estado vazio permite limpar os filtros, e a falha simulada oferece nova tentativa sem apagar os dados. O acesso a Minhas compras conecta a busca ao acompanhamento e ao cancelamento.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{assets/alta-cu1-1.pdf}
+\caption{Protótipo de alta fidelidade - Consultar eventos (Responsável: Charlie Magri Ferreira Brasil).}
+\label{fig:alta-cu1-1}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Visualizar detalhes do evento (Caso de Uso 2)}
+\responsavel{Luan Ferreira Machado}
+A lista de eventos leva aos detalhes, organizados em seções. Inteira e meia aparecem com preço e quantidade lado a lado; os tipos esgotados permanecem visíveis. Quando os detalhes não carregam, a interface permite tentar novamente ou voltar à lista. O saldo exibido é integrado às reservas, vendas e devoluções locais. A disposição horizontal do esboço em papel foi adaptada ao requisito de interface exclusivamente mobile.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu2-1.pdf}
+\caption{Protótipo de alta fidelidade - Visualizar detalhes do evento, parte 1 de 2 (Responsável: Luan Ferreira Machado).}
+\label{fig:alta-cu2-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu2-2.pdf}
+\caption{Protótipo de alta fidelidade - Visualizar detalhes do evento, parte 2 de 2 (Responsável: Luan Ferreira Machado).}
+\label{fig:alta-cu2-2}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Selecionar ingressos (Caso de Uso 3)}
+\responsavel{Pedro Augusto Martins Pereira}
+A seleção apresenta inteira e meia com controles de quantidade, descrição, subtotais e total imediato. Quantidade zero bloqueia a confirmação, e tipos esgotados não podem ser adicionados. Ao confirmar, o sistema revalida o saldo e reserva os ingressos por 10 minutos. O contador acompanha as etapas seguintes, em posição fixa, com aviso nos últimos 2 minutos. A expiração explica o ocorrido e oferece reservar novamente as mesmas quantidades, sujeito ao saldo atual.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu3-1.pdf}
+\caption{Protótipo de alta fidelidade - Selecionar ingressos, parte 1 de 2 (Responsável: Pedro Augusto Martins Pereira).}
+\label{fig:alta-cu3-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu3-2.pdf}
+\caption{Protótipo de alta fidelidade - Selecionar ingressos, parte 2 de 2 (Responsável: Pedro Augusto Martins Pereira).}
+\label{fig:alta-cu3-2}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Realizar compra (Caso de Uso 4)}
+\responsavel{Arthur Pinheiro Brandão Silva}
+O fluxo do comprador foi dividido em identificação, pagamento e revisão, preservando o resumo da seleção e o contador. Nome vazio e CPF inválido são sinalizados ao lado dos campos. A escolha de cartão revela somente os campos necessários; PIX explica que o código demonstrativo virá após a confirmação. A revisão reúne evento, data, tipos, quantidades, taxas, total, nome, CPF, método e regras. É possível editar cada etapa antes de autorizar. A confirmação revalida a reserva e registra o pedido vinculado ao CPF.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu4-1.pdf}
+\caption{Protótipo de alta fidelidade - Realizar compra, parte 1 de 2 (Responsável: Arthur Pinheiro Brandão Silva).}
+\label{fig:alta-cu4-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu4-2.pdf}
+\caption{Protótipo de alta fidelidade - Realizar compra, parte 2 de 2 (Responsável: Arthur Pinheiro Brandão Silva).}
+\label{fig:alta-cu4-2}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Processar pagamento (Caso de Uso 5)}
+\responsavel{William Andrade Nunes}
+O pagamento é simulado. O cartão fictício pode ser aprovado, recusado ou permanecer em verificação por falha de comunicação. PIX permanece pendente, com prazo visível e código sem valor financeiro, até uma confirmação simulada ou expiração. A aprovação libera os ingressos; a recusa permite outra tentativa no mesmo pedido enquanto a reserva é válida. Uma pendência impede nova cobrança. Reconsultas, recargas e confirmações repetidas não emitem ingressos adicionais.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu5-1.pdf}
+\caption{Protótipo de alta fidelidade - Processar pagamento, parte 1 de 2 (Responsável: William Andrade Nunes).}
+\label{fig:alta-cu5-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu5-2.pdf}
+\caption{Protótipo de alta fidelidade - Processar pagamento, parte 2 de 2 (Responsável: William Andrade Nunes).}
+\label{fig:alta-cu5-2}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Emitir e consultar ingresso (Caso de Uso 6)}
+\responsavel{Arthur Cunha de Paula}
+A consulta começa pelo CPF e distingue CPF inválido de CPF sem ingressos. A lista separa próximos e histórico, destacando o evento do dia. O ingresso mostra QR Code preto sobre branco, situação, data, tipo, local e titular. O resumo junto ao QR evita rolagem para a identificação essencial no estado normal de 360 por 640 px; informações complementares ficam abaixo. Uma segunda leitura é recusada e informa o horário da primeira. O modo escuro e a cópia offline preservam o QR; cancelamentos conhecidos localmente prevalecem sobre cópias antigas.
+
+O botão Baixar PDF mantém a simulação por mensagem do protótipo original; não gera um arquivo de ingresso. A avaliação de leitura física do QR e sua taxa de acerto ainda dependem de teste com leitor real.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu6-1.pdf}
+\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 1 de 2 (Responsável: Arthur Cunha de Paula).}
+\label{fig:alta-cu6-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu6-2.pdf}
+\caption{Protótipo de alta fidelidade - Emitir e consultar ingresso, parte 2 de 2 (Responsável: Arthur Cunha de Paula).}
+\label{fig:alta-cu6-2}
+\end{figure}
+\clearpage
+\Needspace{9\baselineskip}
+\subsection{Cancelar compra (Caso de Uso 7)}
+\responsavel{João Miguel Barros de Lacerda}
+A consulta por CPF apresenta os pedidos, suas situações e os motivos de elegibilidade ou impedimento. O comprador informa o motivo e revisa quais ingressos serão invalidados, o valor e a forma de devolução. A opção de manter a compra interrompe a solicitação sem alterar o pedido. Ao confirmar, o sistema revalida prazo e uso; se permitido, cancela o pedido inteiro e exibe protocolo e reembolso simulado solicitado. Repetir a operação conserva o protocolo e não devolve estoque novamente.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu7-1.pdf}
+\caption{Protótipo de alta fidelidade - Cancelar compra, parte 1 de 2 (Responsável: João Miguel Barros de Lacerda).}
+\label{fig:alta-cu7-1}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{assets/alta-cu7-2.pdf}
+\caption{Protótipo de alta fidelidade - Cancelar compra, parte 2 de 2 (Responsável: João Miguel Barros de Lacerda).}
+\label{fig:alta-cu7-2}
+\end{figure}
+\clearpage
+\subsection{Verificação funcional e limites do protótipo}
+A versão integrada foi submetida a 18 testes automatizados de integração, todos aprovados. A execução usou Playwright e um navegador Chromium disponível, diretamente em file://. O gerador produziu 37 capturas sem erros de JavaScript ou alertas de áreas de toque, posteriormente inspecionadas visualmente. Esses resultados são evidências técnicas e não substituem teste de usabilidade com pessoas.
+
+{\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Aspecto} & \textbf{Evidência verificada} \\ \hline
+Consulta e seleção & Filtros combinados, critérios preservados, vazio, falha recuperável, tipos esgotados, total imediato e reserva persistida \\ \hline
+Tempo e saldo & Aviso de 2 minutos, expiração, devolução de saldo, refazer seleção e disputa de estoque entre duas abas com Web Locks \\ \hline
+Identificação e pagamento & Erros por campo, reserva expirada sem cobrança, PIX pendente/expirado, cartão aprovado/recusado e timeout sem duplicação \\ \hline
+Emissão e consulta & Ingresso único por unidade aprovada, recarga sem duplicação, consulta pelo CPF, QR offline e segunda leitura recusada \\ \hline
+Cancelamento & Consulta, impedimentos, desistência, falha recuperável, uso ocorrido após revisão e protocolo sem duplicação \\ \hline
+Interface & Larguras 360, 375 e 430 px; claro/escuro; ausência de rolagem horizontal; um h1; toque mínimo e contraste dos pares usados \\ \hline
+Condições especiais & Armazenamento bloqueado com aviso e funcionamento em memória; compra gratuita sem solicitação de reembolso \\ \hline
+\end{tabularx}
+}
+
+Os testes de interface verificaram pares de cores de texto, botões e avisos com contraste de pelo menos 4,5:1. No ingresso normal de 360 por 640 px, QR e identificação essencial para a portaria ficam visíveis; o QR ocupa pelo menos 60\% da largura. Informações complementares, ferramentas e mensagens adicionais podem exigir rolagem.
+
+Pagamentos, PIX, leituras de portaria e reembolsos são simulações locais. Não há integração bancária, autenticação nem servidor compartilhado. Concorrência entre aparelhos diferentes e sincronização offline externa não foram demonstradas. RG03 depende de testar compradores iniciantes; Safari/iPhone e a taxa física de leitura de QR permanecem sem validação. A regra demonstrativa de cancelamento ainda deve ser confirmada pelo grupo.
+
+\section{Avaliação Heurística (Atividade 14)}
+\subsection{Conjunto de heurísticas}
+O conjunto parte das dez heurísticas de Nielsen (H1 a H10): visibilidade do status do sistema; equivalência entre sistema e mundo real; controle e liberdade do usuário; consistência e padrões; prevenção de erros; reconhecimento em vez de memorização; flexibilidade e eficiência de uso; design estético e minimalista; ajuda para reconhecer, diagnosticar e recuperar erros; e ajuda e documentação. A elas somam-se heurísticas específicas para venda de ingressos no celular:
+
+{\small
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}\hline
+\textbf{Código} & \textbf{Heurística} & \textbf{Pergunta de verificação} \\ \hline
+H11 & Preço total transparente & O valor final aparece antes do pagamento, sem taxas surgindo só no fim? \\ \hline
+H12 & Tempo de reserva visível & O usuário sabe, em todas as telas da compra, quanto tempo resta? \\ \hline
+H13 & Proteção contra cobrança duplicada & É impedido pagar duas vezes o mesmo pedido? \\ \hline
+H14 & Ingresso utilizável na portaria & O QR Code é legível com pouca luz e abre sem internet? \\ \hline
+H15 & Regras claras & Meia-entrada e cancelamento são explicados antes da decisão? \\ \hline
+H16 & Navegação móvel & Há páginas claras, menus rasos e cabeçalho consistente? \\ \hline
+\end{tabularx}
+}
+
+\subsection{Procedimento}
+A avaliação segue três estágios. Na instrução, os avaliadores recebem o mesmo roteiro e o conjunto de heurísticas. Na avaliação, cada participante inspeciona o protótipo individualmente em duas passadas: a primeira para conhecer o fluxo; a segunda para examinar elementos específicos. No esclarecimento, o grupo reúne os achados, classifica a severidade de 0 (não é problema) a 4 (catástrofe) e propõe soluções.
+
+A revisão registrada nesta versão é uma inspeção técnica preliminar da implementação, acompanhada de testes automatizados e conferência visual. Não foram documentadas sessões independentes realizadas pelos integrantes nem testes com compradores. A tabela a seguir não deve ser interpretada como avaliação consensual concluída; as severidades são propostas para discussão.
+
+\Needspace{10\baselineskip}
+\subsection{Problemas identificados e tratamento preliminar}
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.65cm}|>{\raggedright\arraybackslash}p{4.65cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{.65cm}|>{\raggedright\arraybackslash}p{5.6cm}|}\hline
+\textbf{ID} & \textbf{Problema observado} & \textbf{Heurísticas} & \textbf{Sev.} & \textbf{Situação / solução} \\ \hline
+\endhead
+P1 & Compra terminava em Em construção, impedindo concluir a tarefa. & H3, H4, H9 & 4 & CU3 a CU6 integrados; fluxo completo coberto por testes. \\ \hline
+P2 & Busca inicial não oferecia categoria, local e data previstos no cenário. & H2, H6, H7 & 2 & Filtros combinados, critérios mantidos, limpeza e recuperação. \\ \hline
+P3 & Não havia reserva temporária nem contador para orientar a decisão. & H1, H5, H12 & 3 & Reserva de 10 min, aviso, expiração e refazer seleção. \\ \hline
+P4 & Não havia pedido persistente nem proteção explícita contra repetir pagamento. & H5, H9, H13 & 4 & Pedido e tentativas separados; pendente bloqueia cobrança; emissão única. \\ \hline
+P5 & Local e titular do ingresso exigiam rolagem para identificação. & H6, H14, H16 & 2 & Resumo junto ao QR; verificação do estado normal em 360 por 640 px. \\ \hline
+P6 & Faltava caminho para cancelar e conhecer a situação do reembolso. & H3, H9, H15 & 3 & Consulta, regras, revisão, desistência, revalidação e protocolo. \\ \hline
+P7 & Baixar PDF não gera arquivo; é uma simulação por mensagem. & H1, H2 & 2 & Limitação ainda presente e explicitada no relatório. \\ \hline
+\end{longtable}
+}
+
+\subsection{Roteiro para a avaliação do grupo}
+\begin{enumerate}
+\item Buscar um evento por nome, categoria, local e data; provocar busca vazia e recuperar uma falha.
+\item Comparar inteira e meia, selecionar três inteiras e uma meia e conferir o total; testar esgotamento e quantidade indisponível.
+\item Reservar, observar o contador e o aviso; expirar e tentar refazer a seleção.
+\item Informar nome e CPF incorretos, corrigir, escolher pagamento, revisar e editar antes de confirmar.
+\item Acompanhar aprovação, recusa, timeout e PIX expirado; verificar que pendência não autoriza nova cobrança.
+\item Localizar o ingresso pelo CPF, abrir QR no modo escuro e offline e simular duas leituras.
+\item Consultar pedidos, desistir do cancelamento, cancelar um elegível e tentar cancelar após uso de um ingresso.
+\end{enumerate}
+Cada avaliador deve registrar tela, ação, problema, heurística, severidade e sugestão sem consultar os demais. Na reunião, o grupo deve consolidar duplicidades, registrar os participantes e a data e validar as prioridades. Esses registros e a aferição dos critérios com pessoas permanecem pendentes.
+
+\section{Conclusão}
+O projeto transformou a análise do TP1 em um protótipo móvel integrado, preservando a identificação por CPF e os dois tipos de ingresso. A organização em casos de uso permitiu conectar busca, avaliação do evento, reserva, compra, pagamento, emissão e cancelamento, mantendo uma identidade visual comum e caminhos de recuperação para os principais erros.
+
+A explicitação dos critérios de satisfação orientou decisões como o contador de reserva, a revisão anterior ao pagamento, a manutenção de pedidos pendentes e a revalidação antes do cancelamento. As 37 capturas e os 18 testes aprovados documentam o comportamento técnico da versão implementada. A inspeção preliminar identificou problemas tratados e uma limitação visível ainda presente: a exportação do PDF do ingresso é simulada.
+
+O trabalho permanece um protótipo acadêmico com dados e serviços financeiros fictícios. A conclusão da entrega inclui receber os esboços em papel ausentes, validar as complementações de requisitos e a regra de cancelamento com os responsáveis e realizar a avaliação heurística independente. Testes com compradores, Safari/iPhone e leitores reais de QR são necessários para comprovar os critérios de usabilidade e de ambiente que a automação não mede.
+
+\clearpage
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+BARBOSA, S. D. J.; SILVA, B. S. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010.
+
+NIELSEN, J. Heuristic evaluation. In: NIELSEN, J.; MACK, R. L. (eds.). Usability Inspection Methods. New York: John Wiley \& Sons, 1994.
+
+PREECE, J.; ROGERS, Y.; SHARP, H. Design de Interação: além da interação humano-computador. Porto Alegre: Bookman, 2005.
+
+GRUPO CSI450. Trabalho Prático 01: Plataforma de Ingressos - Análise e Projeto de Interação. UFOP, 2026. Material de referência do grupo.
+
+GARCIA, Diego. Materiais de aula de CSI450: Requisitos; Projeto Conceitual; Protótipos de Baixa e Alta Fidelidade; Avaliação Heurística. UFOP. Arquivos fornecidos para as atividades 7, 8, 9, 10 e 14.
+
+\end{document}

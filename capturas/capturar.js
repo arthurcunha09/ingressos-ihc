@@ -57,6 +57,10 @@ async function conferirAreasDeToque(page) {
     const problemas = [];
     document.querySelectorAll(seletores).forEach((el) => {
       if (el.matches('input[type="checkbox"]') && el.closest('label.checkbox')) return; // conta o rótulo inteiro
+      if (el.matches('input[type="radio"]') && el.closest('label')) {
+        const rotulo = el.closest('label').getBoundingClientRect();
+        if (rotulo.width >= 44 && rotulo.height >= 44) return;
+      }
       if (el.classList.contains('sr-only')) return;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;                                 // invisível
@@ -109,6 +113,12 @@ async function main() {
         if (c.preparar) {
           await c.preparar(page, { esperarTela: () => esperarTela(page) });
           await page.waitForTimeout(200);
+        }
+        // Capturas da página inteira começam no topo para o cabeçalho sticky
+        // não aparecer no meio da imagem após um campo receber foco.
+        if (c.paginaInteira) {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.waitForTimeout(100);
         }
         const destino = path.join(PASTA_SAIDA, c.arquivo);
         await page.screenshot({ path: destino, fullPage: !!c.paginaInteira });
