@@ -1,6 +1,8 @@
 # Análise e plano de integração do EntraAí
 
-Data: 26/11/2026. Branch: `cu4-integracao`. Escopo autorizado: software do grupo, com foco no CU4, e atualização do relatório TP2. Commit e push no branch separado foram posteriormente solicitados pelo usuário; sem merge na main.
+Data inicial: 26/11/2026. Branch de integração: `cu4-integracao`. Escopo autorizado: software do grupo, com foco no CU4, e atualização do relatório TP2. Em 27/11/2026, o usuário solicitou commit, push e integração de todo o trabalho à `main`.
+
+Atualização documental em 27/11/2026: incorporados os materiais recebidos de Pedro (CU3) e William (CU5). O conteúdo anterior enviado ao GitHub foi confirmado no remoto até `17fb4cc`; a inclusão atual não altera o software.
 
 ## Fontes e método de leitura
 
@@ -15,10 +17,13 @@ Foram lidas integralmente as 141 páginas dos sete PDFs, por extração de texto
 | `10_Prototipo-de-Baixa-Fidelidade.pdf` | 15 | Protótipos em papel, exemplos de calendário e biblioteca; atividade 9 |
 | `11_Prototipo-de-Alta-Fidelidade.pdf` | 11 | Protótipo horizontal/vertical, limitações e software; atividade 10 |
 | `12_Avaliacao-Heuristica.pdf` | 16 | Nielsen, adaptação para Web, instrução, duas passadas independentes e esclarecimento; atividade 14 |
+| `TP2 IHC - Parte William (Modelo Oficial).pdf` | 4 | Recebido em 27/11/2026; R5.1–R5.3, cenários positivo/negativo, descrição e esboço de baixa fidelidade do CU5; todas as páginas e a figura foram conferidas |
+
+Também foi conferida integralmente a imagem fornecida como parte de Pedro: quatro telas de seleção, resumo/reserva, indisponibilidade e expiração. O original foi copiado para `relatorio/assets/baixa-cu3-0.png`; a figura de William foi extraída para `baixa-cu5-0.png`. `relatorio/contribuicoes/william.json` preserva a transcrição e o hash da contribuição, que foi consolidada no padrão tipográfico existente do TP2.
 
 Foram examinados README, COLABORAR, PROMPT-LLM, HTML, CSS, JavaScript dos CU2/CU6, dados, roteador, biblioteca QR, modelos e scripts de capturas. A biblioteca QR foi tratada como dependência de terceiros, sem alteração.
 
-As atividades dos slides são conteúdo acadêmico usado como referência. Os comandos para clonar, convidar colaboradores, enviar commits, fazer push e abrir PR nos textos do repositório não autorizam essas ações nesta tarefa. Prevalece o pedido expresso de trabalhar em branch separado e não fazer commit nem push. Não foi usado o plugin Sites: trata-se de implementação no repositório existente, com arquitetura já definida.
+As atividades dos slides são conteúdo acadêmico usado como referência. Os comandos para clonar, convidar colaboradores, enviar commits, fazer push e abrir PR nos textos do repositório não autorizam essas ações por si mesmos. A restrição inicial de não fazer commit nem push foi posteriormente atualizada por pedidos expressos do usuário, incluindo a integração à `main` em 27/11/2026. Não foi usado o plugin Sites: trata-se de implementação no repositório existente, com arquitetura já definida.
 
 ## Diagnóstico inicial
 
@@ -44,6 +49,7 @@ As atividades dos slides são conteúdo acadêmico usado como referência. Os co
 8. **Offline:** cópias abertas no aparelho continuam disponíveis. O cancelamento conhecido localmente prevalece sobre cópias e leituras antigas. Não se promete sincronização com outro aparelho sem conexão nem validação antifraude real.
 9. **Arquivos comuns:** app.js, base.css, data.js e telas-comuns.js são preservados. A lista do CU1 registra a rota depois do CU2, mecanismo já previsto. O CU6 recebe alterações pontuais para integrar estado e navegação; um resumo de local/titular junto ao QR atende a identificação de portaria em 360 × 640, mantendo os detalhes completos abaixo. Leituras de ingressos de data passada são recusadas e atualizações em outra aba revalidam a tela aberta. O verificador de capturas reconhece o rótulo como área de toque de radio, assim como já fazia com checkbox.
 10. **PDF do ingresso:** a simulação original por mensagem foi substituída por download real e local. O arquivo inclui dados do ingresso e situação revalidada. Somente ingressos válidos de data atual/futura recebem QR vetorial; os demais geram documento de situação sem QR de entrada. Funciona em `file://` e offline, com biblioteca MIT local. PDFs já exportados não recebem atualizações; registram a situação conhecida no aparelho naquele momento.
+11. **Contribuição de William:** em divergências, o usuário determinou priorizar a integração já realizada. Portanto, a sugestão de repetir pagamento após timeout não foi adotada: o pedido continua em verificação até resposta definitiva, impedindo cobrança duplicada. Foram incorporados os detalhes compatíveis de feedback, bloqueio de submissões, vínculo ao CPF, cenários e esboço. A meta de liberação em até 3 segundos consta como critério ainda sem aferição específica, sem alterar o resultado dos 23 testes anteriores. O documento não passa a afirmar integração com provedor bancário real.
 
 ## Plano de telas apresentado antes da implementação
 
@@ -66,7 +72,7 @@ As atividades dos slides são conteúdo acadêmico usado como referência. Os co
 
 ## Requisitos derivados para preencher lacunas do TP2
 
-Os códigos **propostos** abaixo não aparecem como requisitos aprovados nos PDFs. Fonte comum: fluxos/HTAs do TP1, domínio/DSS e heurísticas do TP2. Histórico: derivados para esta integração em 26/11/2026; revisar com cada responsável antes de inserir no relatório do grupo.
+Os códigos **propostos** abaixo foram derivados para a integração em 26/11/2026, com base nos fluxos/HTAs do TP1, domínio/DSS e heurísticas do TP2, e já foram incorporados ao relatório com validação coletiva pendente. Em 27/11/2026, R5 recebeu a contribuição de William, consolidada com as regras existentes; em caso de divergência, prevalece a integração já implementada, conforme orientação do usuário. A tabela resume a proposta inicial e não substitui as tabelas Volere consolidadas do relatório.
 
 | ID proposto / tipo | Descrição | Razão | Critério de satisfação |
 |---|---|---|---|
@@ -105,7 +111,7 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 ## Pendências acadêmicas e limites que não são testes automáticos
 
 - Os PDFs originais foram preservados. A versão atualizada do TP2 e seus fontes ficam em `output/pdf` e `relatorio`; requisitos derivados e cenários foram incorporados com identificação dos responsáveis e das pendências que ainda precisam de revisão do grupo.
-- Protótipos em papel ausentes no TP2 (CU1, CU3, CU4, CU5 e CU7) continuam sendo entregáveis separados da implementação em software.
+- Protótipos em papel de CU3 e CU5 recebidos e incorporados em 27/11/2026. Permanecem ausentes CU1, CU4 e CU7.
 - A inspeção técnica desta tarefa não equivale à avaliação heurística independente do grupo. O método exige avaliadores, duas passadas e discussão/priorização dos achados; registrar quem avaliou, evidências e severidades no relatório.
 - RG03 (4 de 5 iniciantes comprando em até 5 minutos) depende de teste com pessoas; não é comprovado por Playwright. A taxa de leitura de QR de 95% depende de teste em portaria/leitor real.
 - A interface e as capturas são verificadas no Chromium disponível. Compatibilidade em Safari/iPhone físico precisa de execução nesse ambiente.
@@ -118,7 +124,7 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 - Verificados 360/375/430 px, claro/escuro, ausência de rolagem horizontal, um h1 por tela, alvos de toque, contador visível durante rolagem e contraste mínimo de 4,5:1 nos pares de cores usados por texto, botões e avisos.
 - Testado o fluxo real da interface: comprar, persistir/recarregar, informar CPF no CU6, abrir QR, abrir offline, cancelar e verificar QR invalidado. Testados também duas abas disputando o estoque, nova tentativa no mesmo pedido, timeout pendente além do prazo original, PIX expirado, armazenamento bloqueado e compra gratuita.
 - Verificado que o QR e a identificação essencial para portaria cabem em 360 × 640 no estado normal e que o QR ocupa pelo menos 60% da largura. Dados complementares, ferramentas e mensagens adicionais podem exigir rolagem.
-- Núcleo comum e código original do CU2 sem alterações. A integração e o relatório anteriores à exportação real do ingresso foram preservados no commit `96c7d3f`, enviado ao GitHub antes da continuação, conforme solicitado. A continuação permanece no mesmo branch separado, sem merge na main.
+- Núcleo comum e código original do CU2 sem alterações. A integração e o relatório anteriores à exportação real do ingresso foram preservados no commit `96c7d3f`, enviado ao GitHub antes da continuação, conforme solicitado. O desenvolvimento foi realizado em `cu4-integracao`; a integração do trabalho à `main` foi autorizada pelo usuário em 27/11/2026.
 
 ## Achados de inspeção técnica de usabilidade
 

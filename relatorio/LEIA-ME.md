@@ -6,10 +6,14 @@ O PDF final está em `output/pdf/TP2_IHC_atualizado.pdf`. O original em Download
 
 - Capa e folha de rosto extraídas do TP2 original, sem redesenho.
 - Corpo em A4, Times/Nimbus Roman, 12 pt, entrelinha de 1,5 e margens de 3 cm à esquerda e no topo e 2 cm à direita e na base.
-- 13 requisitos originais preservados e 11 requisitos complementares derivados do TP1, em tabelas Volere.
-- Cenários positivos/negativos dos sete casos de uso, dois esboços originais e as 38 capturas disponíveis, incluindo o download real do PDF do ingresso.
+- 13 requisitos originais preservados e 11 requisitos complementares em tabelas Volere. Os três requisitos R5 incorporam a contribuição de William, consolidada com a integração existente em 27/11/2026.
+- Cenários positivos/negativos dos sete casos de uso, quatro esboços (CU2, CU3, CU5 e CU6) e as 38 capturas disponíveis, incluindo o download real do PDF do ingresso.
 - Responsáveis conforme TP1 em cada caso de uso e legenda; sumário, lista de figuras, verificação funcional, inspeção técnica preliminar e conclusão atualizados.
-- Esboços em papel ausentes e sessões de avaliação independente continuam explicitamente pendentes.
+- Esboços em papel de CU1, CU4 e CU7 e sessões de avaliação independente continuam explicitamente pendentes.
+
+Em 27/11/2026 foram incorporados o desenho fornecido de Pedro (CU3) e o conteúdo compatível da parte de William (CU5): requisitos, cenários e desenho. As imagens foram preservadas; o texto usa o padrão do TP2, sem importar a diagramação do documento de William. Em divergências, prevalece o comportamento já integrado: timeout mantém o pedido em verificação e bloqueia outra cobrança. A meta de liberação em até 3 segundos foi registrada sem afirmar uma medição ainda não realizada. Nenhum arquivo do software foi alterado nesta inclusão documental.
+
+`contribuicoes/william.json` preserva a transcrição do documento recebido, sua identificação e hash, além da orientação de consolidação. As figuras recebidas ficam em `assets/baixa-cu3-0.png` e `assets/baixa-cu5-0.png`.
 
 ## Fonte editável
 

@@ -1,0 +1,42 @@
+{
+  "arquivo_fonte": "TP2 IHC - Parte William (Modelo Oficial).pdf",
+  "sha256": "049f1102daec0118edce287d0e86d581737b2a1e26e548da4c6f15b7b965de85",
+  "recebido_em": "27/11/2026",
+  "responsavel": "William Andrade Nunes",
+  "criterio_integracao": "Preservar decisões e comportamento já implementados; timeout permanece em verificação, sem nova cobrança. Conteúdo abaixo transcrito da fonte para rastreabilidade.",
+  "requisitos": [
+    {
+      "codigo": "R5.1",
+      "tipo": "Funcional (processamento e prevenção de duplicidade)",
+      "descricao": "Submeter os dados de pagamento ao provedor externo, exibir feedback visual contínuo durante o processamento e bloquear novas submissões do mesmo pedido para evitar cobrança duplicada.",
+      "razao": "O usuário precisa saber que a transação está em andamento e não deve ser cobrado duas vezes caso toque mais de uma vez no botão de pagar por ansiedade ou lentidão na rede (Heurística H13).",
+      "fonte": "Caso de Uso 5, passos 1 a 5; Heurística H13",
+      "criterio": "Ao confirmar o pagamento, o botão fica desabilitado imediatamente com indicador de carregamento (\"Processando...\"). O sistema nunca efetiva duas cobranças para o mesmo ID de pedido.",
+      "apoio": "DSS do Caso de Uso 5; HTA do Caso de Uso 5, tarefas 1 e 2",
+      "historico": "William Andrade Nunes, 26/11/2026"
+    },
+    {
+      "codigo": "R5.2",
+      "tipo": "Dados (atualização de status e liberação de ingressos)",
+      "descricao": "Assim que o provedor confirmar a aprovação da transação, o sistema deve atualizar o status do pedido para \"Pago\" e liberar imediatamente os ingressos adquiridos vinculados ao CPF do comprador.",
+      "razao": "Garantir integridade transacional e permitir que o usuário acesse seus ingressos imediatamente após o pagamento, inclusive caso compre na porta do evento.",
+      "fonte": "Caso de Uso 5, passos 5 a 8; Cenário do Caso de Uso 6",
+      "criterio": "Em 100% das transações aprovadas, os ingressos aparecem como \"Válidos\" na consulta por CPF em até 3 segundos após a confirmação do provedor.",
+      "apoio": "Modelo de domínio; HTA do Caso de Uso 5, tarefa 3",
+      "historico": "William Andrade Nunes, 26/11/2026"
+    },
+    {
+      "codigo": "R5.3",
+      "tipo": "Usabilidade (tratamento e recuperação de falhas)",
+      "descricao": "Em caso de recusa pela operadora ou falha de comunicação (timeout), exibir o motivo claro do erro e permitir nova tentativa ou troca da forma de pagamento sem perder a reserva temporária ativa.",
+      "razao": "O usuário não deve perder os ingressos reservados nem ter que refazer toda a seleção por um erro de digitação no cartão ou instabilidade momentânea da operadora.",
+      "fonte": "Fluxos alternativos 3 e 4 do Caso de Uso 5",
+      "criterio": "Toda recusa ou timeout exibe mensagem explicativa em português com os botões \"Tentar novamente\" e \"Alterar forma de pagamento\", mantendo o contador da reserva ativo enquanto houver tempo.",
+      "apoio": "HTA do Caso de Uso 5, tarefa 4 e plano 4",
+      "historico": "William Andrade Nunes, 26/11/2026"
+    }
+  ],
+  "cenario_positivo": "Após confirmar seus dados e escolher pagar com cartão de crédito, William visualiza o resumo do valor total e o tempo restante da reserva no topo da tela. Ao tocar em \"Pagar agora\", o botão é bloqueado e exibe um indicador de processamento em andamento (→ R5.1). Em menos de dois segundos, a operadora aprova a transação, o sistema atualiza o pedido para \"Pago\" e exibe uma tela de confirmação clara informando que os ingressos já estão liberados e vinculados ao seu CPF, com um botão direto para visualizá-los (→ R5.2).",
+  "cenario_negativo": "William está comprando ingressos pelo celular na fila do evento quando a conexão oscila. Ele toca em \"Pagar agora\", mas a tela não dá sinal de carregamento; achando que não funcionou, ele toca três vezes seguidas e acaba sendo cobrado em duplicidade (→ R5.1). Na tentativa seguinte, o cartão é recusado por erro de digitação no código de segurança, mas o sistema exibe apenas \"Erro 502\", cancela sua reserva e o obriga a voltar ao início para selecionar os ingressos novamente (→ R5.3). Mesmo após conseguir aprovar o pagamento, os ingressos demoram minutos para serem vinculados ao CPF, impedindo sua entrada imediata (→ R5.2).",
+  "descricao_baixa_fidelidade": "O fluxo é composto por três telas principais e um estado de exceção (Figura 2). Na primeira tela, o usuário visualiza o contador regressivo da reserva, o valor total e os campos para submissão do pagamento (Cartão de Crédito ou PIX), com o botão de confirmação dimensionado para uso com uma mão (RG02). Ao confirmar, a segunda tela exibe o estado de carregamento bloqueando cliques duplicados enquanto valida a transação com o provedor externo (R5.1). Na terceira tela, o sistema apresenta a confirmação visual de pagamento aprovado, o número do pedido e o atalho direto para \"Ver meus ingressos\" (R5.2). As anotações em vermelho indicam o fluxo alternativo para transação recusada ou falha de conexão, permitindo tentar novamente ou trocar o método de pagamento sem perder a reserva (R5.3)."
+}

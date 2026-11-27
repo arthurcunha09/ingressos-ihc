@@ -109,18 +109,18 @@ NOVOS = {
      'O total inclui taxas explícitas, iguais a R$ 0,00 no protótipo. Após confirmar, a tela diferencia pendente, pago, recusado e expirado. Repetir confirmação ou recarregar não duplica pedido, cobrança pendente ou ingressos.', 'HTA do Caso de Uso 4, plano 5; contrato com CU5'),
   ],
   5: [
-    ('R5.1', 'Funcional', 'Processar de forma simulada pagamentos por PIX ou cartão, apresentando aprovação, recusa, pendência e falha de comunicação. Somente a aprovação libera ingressos.',
+    ('R5.1', 'Funcional', 'Processar de forma simulada pagamentos por PIX ou cartão, apresentando aprovação, recusa, pendência e falha de comunicação. Exibir feedback visual contínuo e bloquear novas submissões do mesmo pedido durante o processamento. Somente a aprovação libera ingressos.',
      'O comprador precisa distinguir um pedido pago de uma tentativa ainda não confirmada.',
      'Caso de Uso 5, passos 1 a 10 e alternativas 3a e 3b',
-     'Cartão fictício pode produzir aprovação, recusa ou verificação pendente. PIX permanece pendente até confirmação simulada ou expiração. Uma tentativa sem aprovação não emite ingresso.', 'DSS e HTA do Caso de Uso 5'),
+     'Cartão fictício pode produzir aprovação, recusa ou verificação pendente. PIX permanece pendente até confirmação simulada ou expiração. Uma tentativa sem aprovação não emite ingresso. Ao confirmar, o botão é desabilitado durante o envio, com mensagem de processamento.', 'DSS e HTA do Caso de Uso 5; contribuição de William, 26/11/2026'),
     ('R5.2', 'Dados', 'Associar as tentativas ao pedido e tornar a confirmação e a emissão repetíveis sem duplicar seus efeitos. Não persistir número, validade ou código de segurança do cartão.',
      'Reconsultas e respostas repetidas não podem multiplicar ingressos nem o consumo de estoque; dados financeiros não são necessários ao histórico do protótipo.',
      'Modelo de domínio: Pedido e Pagamento; CU4, alternativa 9b',
-     'Aprovar duas vezes o mesmo pedido emite somente os ingressos correspondentes às quantidades selecionadas. Recarga mantém a situação. O armazenamento não contém número, validade nem CVV do cartão.', 'Modelo de domínio; integração entre CU4, CU5 e CU6'),
+     'Aprovar duas vezes o mesmo pedido emite somente os ingressos correspondentes às quantidades selecionadas. Recarga mantém a situação. O armazenamento não contém número, validade nem CVV do cartão. Meta de William, ainda não aferida: ingressos válidos na consulta por CPF em até 3 segundos após a confirmação, em todas as aprovações.', 'Modelo de domínio; integração entre CU4, CU5 e CU6; contribuição de William, 26/11/2026'),
     ('R5.3', 'Usabilidade (recuperação de erro)', 'Explicar recusas, incertezas e expiração do PIX, preservando caminhos seguros para acompanhar ou tentar outro método.',
      'Timeout não comprova recusa. O usuário deve saber quando aguardar e quando pode repetir uma tentativa.',
      'Fluxos alternativos 3a, 3b e 4a do Caso de Uso 5',
-     'Recusa com reserva válida oferece outro método no mesmo pedido. Timeout mantém o pedido em verificação e bloqueia nova cobrança. PIX exibe prazo; ao expirar, libera a reserva e não emite ingressos.', 'HTAs dos Casos de Uso 4 e 5; H9, H12 e H13'),
+     'Recusa com reserva válida oferece outro método no mesmo pedido. Timeout mantém o pedido em verificação e bloqueia nova cobrança. PIX exibe prazo; ao expirar, libera a reserva e não emite ingressos.', 'HTAs dos Casos de Uso 4 e 5; H9, H12 e H13; contribuição de William, consolidada com a integração'),
   ],
   7: [
     ('R7.1', 'Funcional', 'Consultar pedidos pelo CPF e apresentar situação, evento, ingressos, valor e elegibilidade para cancelamento, com explicação de eventuais impedimentos.',
@@ -152,8 +152,8 @@ SCENARIOS = {
 'Marina seleciona dois ingressos para um espetáculo com uma amiga. Confere o evento, a data, as quantidades e o total com taxas explícitas, informa nome e CPF e escolhe a forma de pagamento. Na revisão, percebe um dado incorreto e volta à identificação para corrigi-lo sem perder a reserva (R4.1). Confirma uma única vez e acompanha a situação do pedido. Após a aprovação simulada, guarda o número do pedido e abre os ingressos vinculados ao CPF (R4.2 e R4.3).',
 'Marina digita o CPF errado e recebe uma mensagem genérica, sem indicação do campo (RG04). Enquanto tenta corrigir, a reserva expira, mas o sistema ainda permite enviar a cobrança (R4.2). Em outra tentativa, a tela fica sem resposta e ela confirma novamente, gerando dúvida sobre pagamento duplicado (R4.3). O fluxo proposto revalida a reserva, não cobra quando ela já venceu e acompanha o mesmo pedido enquanto a resposta é pendente.'),
 5: (
-'William conclui a revisão e escolhe PIX. A tela mostra o prazo restante e informa que o código é demonstrativo. Enquanto a confirmação não chega, ele acompanha o mesmo pedido, sem nova cobrança. Ao simular a aprovação, o pedido muda para pago e cada ingresso recebe um código único (R5.1 e R5.2). Em uma tentativa recusada de cartão fictício, ele recebe explicação e pode trocar o método no mesmo pedido enquanto a reserva ainda vale (R5.3).',
-'William recebe uma falha de comunicação e a plataforma a trata como se fosse recusa. Ele paga de novo, embora a primeira tentativa ainda possa ser aprovada (R5.2 e R5.3). Em outro momento, o PIX expira sem aviso, mas os ingressos aparecem como liberados (R5.1). O design mantém timeout em verificação, bloqueia duplicação, diferencia aprovação de pendência e libera a reserva quando o PIX vence.'),
+'Após confirmar seus dados e escolher cartão de crédito, William confere o valor total e o tempo restante da reserva. Ao autorizar a compra, o botão é bloqueado e a interface informa o processamento em andamento (R5.1). Após a aprovação simulada, o pedido passa a pago, e a confirmação informa que os ingressos estão vinculados ao CPF, com acesso direto para visualizá-los (R5.2). Se usar PIX, acompanha o mesmo pedido pendente até confirmação simulada ou expiração. Uma recusa definitiva permite trocar o método no mesmo pedido enquanto a reserva ainda vale (R5.3).',
+'William compra ingressos pelo celular na fila do evento quando a conexão oscila. Sem indicação de carregamento, toca três vezes em pagar e recebe cobranças duplicadas (R5.1). Em outra tentativa, o cartão é recusado, mas a tela mostra apenas Erro 502, cancela a reserva e exige refazer a seleção (R5.3). Mesmo após a aprovação, os ingressos demoram minutos para aparecer no CPF, impedindo a entrada imediata (R5.2). O design proposto bloqueia submissões repetidas, explica recusas e preserva a reserva válida. Uma falha de comunicação permanece em verificação, sem permitir nova cobrança; o PIX só libera ingressos após aprovação.'),
 6: (
 'Arthur vai a um festival em Belo Horizonte. Na véspera, abre Meus ingressos para conferir, e o ingresso fica salvo no celular. Na portaria, quase ninguém consegue usar a internet, mas o ingresso abre na hora, com o festival marcado como Hoje. O QR Code aparece grande, em preto sobre branco, e o leitor reconhece o código na primeira tentativa e a catraca confirma a entrada. Mais tarde, quando o celular volta a ter sinal, o ingresso aparece como Utilizado às 20h07.',
 'Arthur chega à portaria às 21h, com a rede congestionada. O ingresso não abre, porque não ficou salvo no celular (R6.3). Ele digita o CPF com pontos e recebe só Dados inválidos (RG04). A lista mistura eventos antigos, e ele precisa rolar até achar o de hoje (R6.1). O QR Code é pequeno, e o leitor falha três vezes (R6.3). Quando finalmente lê, a catraca acusa Ingresso já utilizado: alguém tinha usado uma foto do código antes dele (R6.2).'),
@@ -312,7 +312,7 @@ def gerar():
     s += para('O objetivo desta etapa é transformar a análise do TP1 em um projeto de interação e avaliá-lo. As etapas incluem o levantamento de requisitos no template Volere (Atividade 7), cenários positivos e negativos (Atividade 8), protótipos de baixa e alta fidelidade (Atividades 9 e 10) e avaliação heurística (Atividade 14).')
     s += para('Esta versão consolida os sete casos de uso em um protótipo navegável e acrescenta as evidências disponíveis de implementação e verificação. A divisão de responsáveis é a mesma do TP1. Os requisitos e cenários antes ausentes foram complementados a partir dos fluxos, DSS e HTAs; a validação coletiva dessas complementações permanece prevista. Esboços em papel ainda não fornecidos e avaliações com pessoas não são apresentados como concluídos.')
     s += '\\section{Requisitos (Atividade 7)}\n'
-    s += para('Os requisitos são registrados no template Volere. Os requisitos gerais valem para toda a plataforma; os específicos citam os gerais em vez de repeti-los. RG01 a RG04, R2.1 a R2.3, R3.1 a R3.3 e R6.1 a R6.3 foram preservados. R1, R4, R5 e R7 complementam as lacunas com base na especificação do TP1 e no comportamento implementado.')
+    s += para('Os requisitos são registrados no template Volere. Os requisitos gerais valem para toda a plataforma; os específicos citam os gerais em vez de repeti-los. RG01 a RG04, R2.1 a R2.3, R3.1 a R3.3 e R6.1 a R6.3 foram preservados. R1, R4, R5 e R7 complementam as lacunas com base na especificação do TP1 e no comportamento implementado. A contribuição de William para R5.1 a R5.3 foi incorporada e consolidada em 27/11/2026, priorizando as decisões da integração existente.')
     s += '\\subsection{Requisitos gerais}\n\\subsubsection{Perfis de usuário}\n'
     s += tabela(['Perfil', 'Uso', 'Implicação para o design'], [
         ['Comprador casual (maioria)', 'Poucas vezes por ano', 'Fluxo guiado e confirmações claras'],
@@ -330,11 +330,13 @@ def gerar():
         else:
             for codigo, tipo, descricao, razao, fonte, criterio, apoio in NOVOS[cu]:
                 s += req(codigo, tipo, f'Caso de Uso {cu}', descricao, razao, fonte, criterio, apoio,
-                         f'Complementação a partir do TP1, 26/11/2026; responsável pelo caso: {RESP[cu]}')
+                         ('William Andrade Nunes, 26/11/2026; consolidado com a integração existente em 27/11/2026' if cu == 5 else f'Complementação a partir do TP1, 26/11/2026; responsável pelo caso: {RESP[cu]}'))
         if cu == 3:
             s += para('Na implementação acadêmica, a disputa de saldo foi verificada entre duas abas com armazenamento compartilhado e Web Locks. Sem essa API, a demonstração é restrita a uma aba. A garantia entre compradores em aparelhos diferentes exige um servidor e não é afirmada para este protótipo.')
         if cu == 7:
             s += para('O TP1 exige observar um prazo de cancelamento, mas não fixa um valor numérico. Para tornar o fluxo demonstrável, foi adotado cancelamento antes do início do evento, sem ingressos utilizados, com invalidação do pedido inteiro e reembolso integral solicitado na mesma forma de pagamento. Essa é uma regra demonstrativa, a validar pelo grupo.')
+        if cu == 5:
+            s += para('Na consolidação, foi mantida a regra já implementada: timeout permanece em verificação e não autoriza nova cobrança. O provedor de pagamento é simulado no protótipo.')
     s += '\\section{Projeto Conceitual (Atividade 8)}\n'
     s += para('Para cada cenário do TP1, foram gerados um cenário positivo, que mostra os benefícios do design, e um negativo, que imagina possíveis problemas. Os códigos entre parênteses relacionam os problemas aos requisitos que os evitam.')
     s += '\\subsection{Modelo conceitual}\n'
@@ -348,7 +350,7 @@ def gerar():
     for cu, (pos, neg) in SCENARIOS.items():
         s += subcu(cu) + r'\textbf{Positivo.} ' + para(pos) + r'\textbf{Negativo.} ' + para(neg)
     s += '\\section{Protótipo de Baixa Fidelidade (Atividade 9)}\n'
-    s += para('Foram preservados os dois esboços já disponibilizados no relatório original. Nos demais casos, registra-se o fluxo que deverá ser representado em papel, sem atribuir ao participante a entrega de um desenho ainda não recebido.')
+    s += para('Foram preservados os esboços de CU2 e CU6 do relatório original e incorporados, em 27/11/2026, o desenho de Pedro para CU3 e o desenho de William para CU5. Os quatro esboços mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Nos demais casos, registra-se o fluxo previsto, sem atribuir uma entrega ainda não recebida.')
     fluxos_papel = {
         1: 'Formulário de filtros, lista de resultados, busca vazia e recuperação de falha, mantendo os critérios.',
         3: 'Seleção de inteira e meia, subtotal e total, resumo com contador, indisponibilidade e reserva expirada.',
@@ -360,11 +362,15 @@ def gerar():
         s += subcu(cu)
         if cu == 2:
             s += para('O esboço original reúne a lista de eventos e os detalhes em uma única composição: no topo, eventos com dia e horário e filtros; no painel inferior, disponibilidade, data, horário, local, valor, atrações, descrição e imagem promocional. Na versão de alta fidelidade, essa composição foi adaptada a telas móveis sequenciais para atender RG01.')
+        elif cu == 3:
+            s += para('O desenho de Pedro organiza quatro telas: seleção com inteira e meia, subtotais e total, com confirmação desativada quando a quantidade é zero (R3.1); resumo e reserva com contador sempre visível e aviso nos últimos 2 minutos (R3.3); indisponibilidade com saldo informado e seleção preservada (R3.2); e reserva expirada, com explicação e opção de reservar novamente as mesmas quantidades (R3.3). Os preços do desenho são ilustrativos.')
+        elif cu == 5:
+            s += para('O desenho de William apresenta três telas principais e um estado de exceção. A primeira reúne contador, total, escolha entre cartão e PIX e campos para o pagamento, com botão dimensionado para uma mão (RG02). A segunda mostra o processamento e bloqueia submissões repetidas (R5.1). A terceira informa a aprovação, o número do pedido e o acesso aos ingressos vinculados ao CPF (R5.2). A anotação em vermelho representa erro ou recusa. Na integração existente, nova tentativa ou troca de método depende de recusa definitiva e reserva válida; timeout continua em verificação (R5.3).')
         elif cu == 6:
             s += para('O fluxo original tem três telas: informar CPF com teclado numérico e opção de lembrar no aparelho (T6.1); lista de ingressos com evento do dia em destaque e histórico separado (T6.2); ingresso com QR Code, titular, tipo, situação e acesso ao PDF (T6.3). As anotações em vermelho indicam erros e comportamentos que o papel não mostra.')
         else:
             s += r'\textbf{Situação:} esboço em papel ainda não disponibilizado. ' + para('Fluxo previsto: ' + fluxos_papel[cu])
-        if cu in (2, 6):
+        if cu in (2, 3, 5, 6):
             s += r'\par\noindent\begin{minipage}{\linewidth}\centering' + '\n' + r'\includegraphics[width=\linewidth]{assets/baixa-cu' + str(cu) + '-0.png}\n' + r'\captionof{figure}{' + tex(f'Protótipo de baixa fidelidade - {CASOS[cu]} (Responsável: {RESP[cu]}).') + '}\n' + r'\end{minipage}\par\vspace{6pt}' + '\n'
     s += '\\clearpage\n\\section{Protótipo de Alta Fidelidade (Atividade 10)}\n'
     s += para('O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:')
