@@ -2,7 +2,7 @@
 
 Data inicial: 26/11/2026. Branch de integração: `cu4-integracao`. Escopo autorizado: software do grupo, com foco no CU4, e atualização do relatório TP2. Em 27/11/2026, o usuário solicitou commit, push e integração de todo o trabalho à `main`.
 
-Atualização documental em 27/11/2026: incorporados os materiais recebidos de Pedro (CU3) e William (CU5). O conteúdo anterior enviado ao GitHub foi confirmado no remoto até `17fb4cc`; a inclusão atual não altera o software.
+Atualizações documentais em 27/11/2026: incorporados os materiais recebidos de Pedro (CU3), William (CU5) e Arthur Pinheiro (CU4). As contribuições de Pedro e William foram integradas à `main` no commit `2da0fce`; a inclusão posterior do esboço de Arthur Pinheiro não altera o software.
 
 ## Fontes e método de leitura
 
@@ -20,6 +20,8 @@ Foram lidas integralmente as 141 páginas dos sete PDFs, por extração de texto
 | `TP2 IHC - Parte William (Modelo Oficial).pdf` | 4 | Recebido em 27/11/2026; R5.1–R5.3, cenários positivo/negativo, descrição e esboço de baixa fidelidade do CU5; todas as páginas e a figura foram conferidas |
 
 Também foi conferida integralmente a imagem fornecida como parte de Pedro: quatro telas de seleção, resumo/reserva, indisponibilidade e expiração. O original foi copiado para `relatorio/assets/baixa-cu3-0.png`; a figura de William foi extraída para `baixa-cu5-0.png`. `relatorio/contribuicoes/william.json` preserva a transcrição e o hash da contribuição, que foi consolidada no padrão tipográfico existente do TP2.
+
+O arquivo `ArthurPinheiro_IHC.png`, fornecido em 27/11/2026, foi conferido e copiado sem alterações para `relatorio/assets/baixa-cu4-0.png`. Ele apresenta identificação, erros de nome e CPF, escolha do pagamento e revisão final, com contador e revalidação da reserva. Foi incorporado à seção de baixa fidelidade do CU4 com o responsável Arthur Pinheiro Brandão Silva, mantendo a formatação do relatório.
 
 Foram examinados README, COLABORAR, PROMPT-LLM, HTML, CSS, JavaScript dos CU2/CU6, dados, roteador, biblioteca QR, modelos e scripts de capturas. A biblioteca QR foi tratada como dependência de terceiros, sem alteração.
 
@@ -111,7 +113,7 @@ Executar `npm test` e `npm run capturas` após instalar as dependências declara
 ## Pendências acadêmicas e limites que não são testes automáticos
 
 - Os PDFs originais foram preservados. A versão atualizada do TP2 e seus fontes ficam em `output/pdf` e `relatorio`; requisitos derivados e cenários foram incorporados com identificação dos responsáveis e das pendências que ainda precisam de revisão do grupo.
-- Protótipos em papel de CU3 e CU5 recebidos e incorporados em 27/11/2026. Permanecem ausentes CU1, CU4 e CU7.
+- Protótipos em papel de CU3, CU4 e CU5 recebidos e incorporados em 27/11/2026. Permanecem ausentes CU1 e CU7.
 - A inspeção técnica desta tarefa não equivale à avaliação heurística independente do grupo. O método exige avaliadores, duas passadas e discussão/priorização dos achados; registrar quem avaliou, evidências e severidades no relatório.
 - RG03 (4 de 5 iniciantes comprando em até 5 minutos) depende de teste com pessoas; não é comprovado por Playwright. A taxa de leitura de QR de 95% depende de teste em portaria/leitor real.
 - A interface e as capturas são verificadas no Chromium disponível. Compatibilidade em Safari/iPhone físico precisa de execução nesse ambiente.

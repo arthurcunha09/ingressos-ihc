@@ -350,7 +350,7 @@ def gerar():
     for cu, (pos, neg) in SCENARIOS.items():
         s += subcu(cu) + r'\textbf{Positivo.} ' + para(pos) + r'\textbf{Negativo.} ' + para(neg)
     s += '\\section{Protótipo de Baixa Fidelidade (Atividade 9)}\n'
-    s += para('Foram preservados os esboços de CU2 e CU6 do relatório original e incorporados, em 27/11/2026, o desenho de Pedro para CU3 e o desenho de William para CU5. Os quatro esboços mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Nos demais casos, registra-se o fluxo previsto, sem atribuir uma entrega ainda não recebida.')
+    s += para('Foram preservados os esboços de CU2 e CU6 do relatório original e incorporados, em 27/11/2026, os desenhos de Pedro para CU3, Arthur Pinheiro para CU4 e William para CU5. Os cinco esboços mantêm seu conteúdo visual original e as legendas identificam os responsáveis. Nos demais casos, registra-se o fluxo previsto, sem atribuir uma entrega ainda não recebida.')
     fluxos_papel = {
         1: 'Formulário de filtros, lista de resultados, busca vazia e recuperação de falha, mantendo os critérios.',
         3: 'Seleção de inteira e meia, subtotal e total, resumo com contador, indisponibilidade e reserva expirada.',
@@ -364,13 +364,15 @@ def gerar():
             s += para('O esboço original reúne a lista de eventos e os detalhes em uma única composição: no topo, eventos com dia e horário e filtros; no painel inferior, disponibilidade, data, horário, local, valor, atrações, descrição e imagem promocional. Na versão de alta fidelidade, essa composição foi adaptada a telas móveis sequenciais para atender RG01.')
         elif cu == 3:
             s += para('O desenho de Pedro organiza quatro telas: seleção com inteira e meia, subtotais e total, com confirmação desativada quando a quantidade é zero (R3.1); resumo e reserva com contador sempre visível e aviso nos últimos 2 minutos (R3.3); indisponibilidade com saldo informado e seleção preservada (R3.2); e reserva expirada, com explicação e opção de reservar novamente as mesmas quantidades (R3.3). Os preços do desenho são ilustrativos.')
+        elif cu == 4:
+            s += para('O esboço de Arthur Pinheiro apresenta quatro telas: identificação com nome, CPF, resumo dos ingressos e contador da reserva (R4.1); correção de dados, com mensagens junto aos campos e manutenção da reserva (RG04 e R4.2); escolha entre PIX e cartão, informando que o código PIX demonstrativo aparece após a confirmação; e revisão final de evento, ingressos, comprador, pagamento, taxas e total, com opções de edição (R4.1 e R4.3). A anotação final prevê revalidar a reserva e criar o pedido sem duplicar cobrança (R4.2 e R4.3).')
         elif cu == 5:
             s += para('O desenho de William apresenta três telas principais e um estado de exceção. A primeira reúne contador, total, escolha entre cartão e PIX e campos para o pagamento, com botão dimensionado para uma mão (RG02). A segunda mostra o processamento e bloqueia submissões repetidas (R5.1). A terceira informa a aprovação, o número do pedido e o acesso aos ingressos vinculados ao CPF (R5.2). A anotação em vermelho representa erro ou recusa. Na integração existente, nova tentativa ou troca de método depende de recusa definitiva e reserva válida; timeout continua em verificação (R5.3).')
         elif cu == 6:
             s += para('O fluxo original tem três telas: informar CPF com teclado numérico e opção de lembrar no aparelho (T6.1); lista de ingressos com evento do dia em destaque e histórico separado (T6.2); ingresso com QR Code, titular, tipo, situação e acesso ao PDF (T6.3). As anotações em vermelho indicam erros e comportamentos que o papel não mostra.')
         else:
             s += r'\textbf{Situação:} esboço em papel ainda não disponibilizado. ' + para('Fluxo previsto: ' + fluxos_papel[cu])
-        if cu in (2, 3, 5, 6):
+        if cu in (2, 3, 4, 5, 6):
             s += r'\par\noindent\begin{minipage}{\linewidth}\centering' + '\n' + r'\includegraphics[width=\linewidth]{assets/baixa-cu' + str(cu) + '-0.png}\n' + r'\captionof{figure}{' + tex(f'Protótipo de baixa fidelidade - {CASOS[cu]} (Responsável: {RESP[cu]}).') + '}\n' + r'\end{minipage}\par\vspace{6pt}' + '\n'
     s += '\\clearpage\n\\section{Protótipo de Alta Fidelidade (Atividade 10)}\n'
     s += para('O protótipo foi construído em HTML, CSS e JavaScript puros como uma aplicação web exclusivamente mobile, com referência de 375 por 667 px, dados fictícios e navegação por hash. Ele abre diretamente pelo arquivo index.html, sem build ou conexão externa para carregar seus recursos locais. Tem abrangência horizontal nos sete casos de uso e aprofundamento vertical nos erros e exceções. O repositório é apresentado no endereço abaixo:')
